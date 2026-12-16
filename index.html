@@ -6,17 +6,23 @@
     <title>Ai Raj Digital Helpline — CIBIL, Bank Unfreeze & Legal AI</title>
     <meta name="description" content="Speak in Telugu or English or upload CIBIL PDF/Notice to generate official Bank Nodal Officer Emails & A4 Petitions instantly.">
     <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/png" href="https://tamilrajs89.github.io/ai-raj-helpline/logo.png">
 
     <!-- Open Graph / WhatsApp Social Share Preview with Logo -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ai Raj Digital Helpline">
     <meta property="og:title" content="🛡️ Ai Raj Digital Helpline — AI Mail & A4 Petition Studio">
     <meta property="og:description" content="📊 CIBIL Clearance | 🏦 Bank Account Unfreeze | 📄 Police & Collector A4 Petitions | 💳 Loans & Free Credit Score">
     <meta property="og:url" content="https://tamilrajs89.github.io/ai-raj-helpline/">
     <meta id="og-image-meta" property="og:image" content="https://tamilrajs89.github.io/ai-raj-helpline/logo.png">
+    <meta property="og:image:secure_url" content="https://tamilrajs89.github.io/ai-raj-helpline/logo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
 
     <!-- Dynamic PWA Manifest Link (Populated via JS for 1-Tap Chrome Install) -->
     <link id="pwa-manifest-link" rel="manifest" href="">
-    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="https://tamilrajs89.github.io/ai-raj-helpline/logo.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -279,7 +285,7 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <!-- PWA Install App Button (Appears when installable or triggers guide) -->
+                    <!-- PWA Install App Button -->
                     <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" aria-label="Install App" title="Install App" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-black px-2 py-1.5 rounded-xl flex items-center gap-1 shadow transition active:scale-95">
                         <i class="fa-solid fa-download"></i>
                         <span>Install</span>
@@ -460,10 +466,10 @@
                     </div>
                 </div>
 
-                <!-- SHARE WITH FRIENDS & FAMILY BUTTON (BELOW 5-POSTER SLIDER) -->
-                <button type="button" onclick="shareAppWithLogo()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                <!-- SHARE BIG LOGO PHOTO + CAPTION LINK WITH FRIENDS & FAMILY -->
+                <button id="share-friends-btn" type="button" onclick="shareAppWithLogo()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
                     <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span data-i18n="shareFriendsBtn">📤 Share App with Friends &amp; Family</span>
+                    <span id="share-friends-label" data-i18n="shareFriendsBtn">📤 Share App with Friends &amp; Family</span>
                 </button>
             </div>
 
@@ -769,11 +775,11 @@
                         <span data-i18n="multiBankNotePre">Each bank/department requires a separate official email &amp; A4 letter. Preview free below — unlock each for</span> <span class="font-black text-indigo-900 fee-label">₹49</span>.
                     </p>
 
-                    <!-- Dynamic Bank Queue Tabs (Bank 1, Bank 2, Bank 3...) -->
+                    <!-- Dynamic Bank Queue Tabs -->
                     <div id="bank-queue-tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
                 </div>
 
-                <!-- Preview Mode Switcher Tabs (Email Draft vs A4 Petition Letter) -->
+                <!-- Preview Mode Switcher Tabs -->
                 <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
                     <button type="button" id="tab-prev-email" onclick="switchPreviewTab('email')" data-i18n="tabEmail" class="bg-white text-indigo-950 shadow font-black text-xs py-2.5 px-3 rounded-xl transition">✉️ Email Draft</button>
                     <button type="button" id="tab-prev-a4" onclick="switchPreviewTab('a4')" data-i18n="tabA4" class="text-slate-600 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">📄 A4 Petition Letter</button>
@@ -1184,7 +1190,7 @@
             "encodedApiKey": "",
             "pgUrl": "",
             "qrImg": "",
-            "logoUrl": "",
+            "logoUrl": "https://tamilrajs89.github.io/ai-raj-helpline/logo.png",
             "shareText": "🛡️ *Ai Raj Digital Helpline*\n📊 CIBIL Clearance & Bank NOC Mails\n🏦 Bank Account Unfreeze & Notice Reply\n📄 Police, Collector & Municipal A4 Petitions\n💳 All Loans & Free CIBIL Score Check\n\n🎙️ తెలుగులో మాట్లాడండి — AI వెంటనే మీ లెటర్ & మెయిల్ సిద్ధం చేస్తుంది!",
             "fee": "49",
             "waNumber": "919700924018",
@@ -1194,7 +1200,7 @@
 
         let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         let currentLang = 'en';
-        let requestMode = 'new'; // 'new' or 'reply'
+        let requestMode = 'new';
         let currentSlide = 0;
         let sliderTimer = null;
         let touchStartX = 0;
@@ -1224,10 +1230,8 @@
         let isSpeaking = false;
         let lastBlockedUrl = "";
 
-        // Default Built-in SVG Shield Icon Data URL for PWA Manifest & Share
         const DEFAULT_SVG_LOGO_DATA = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0f172a"/><path d="M256 64L96 132V252C96 362 164 464 256 492C348 464 416 362 416 252V132L256 64Z" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="24"/><path d="M188 264L236 312L332 204" stroke="#34d399" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="360" cy="148" r="28" fill="#fbbf24"/></svg>`);
 
-        // Complete English <-> Telugu Bilingual Dictionary
         const I18N = {
             en: {
                 brandSub: "Digital Helpline",
@@ -1453,7 +1457,6 @@
                 document.getElementById('apple-touch-icon-link').setAttribute('href', iconHref);
             } catch (e) {}
 
-            // Register lightweight Service Worker if supported over HTTPS
             if ('serviceWorker' in navigator && location.protocol === 'https:') {
                 const swCode = `
                     self.addEventListener('install', (e) => self.skipWaiting());
@@ -1589,26 +1592,131 @@
         }
 
         // =========================================================
-        // SHARE WITH FRIENDS & FAMILY (WITH LOGO & EMOJIS)
+        // DIRECT BIG LOGO IMAGE + CAPTION LINK SHARE (WHATSAPP)
         // =========================================================
+        async function buildBrandLogoFile() {
+            const logoUrl = (config.logoUrl && config.logoUrl.trim() !== '')
+                ? config.logoUrl.trim()
+                : 'https://tamilrajs89.github.io/ai-raj-helpline/logo.png';
+
+            try {
+                const resp = await fetch(logoUrl, { cache: 'no-cache' });
+                if (resp.ok) {
+                    const blob = await resp.blob();
+                    return new File([blob], 'ai-raj-digital-helpline-logo.png', { type: blob.type || 'image/png' });
+                }
+            } catch (e) {}
+
+            // Fallback: Generate high-res PNG directly on Canvas if network fetch fails
+            return new Promise((resolve) => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 800;
+                    canvas.height = 800;
+                    const ctx = canvas.getContext('2d');
+
+                    const grad = ctx.createLinearGradient(0, 0, 800, 800);
+                    grad.addColorStop(0, '#020617');
+                    grad.addColorStop(0.5, '#1e1b4b');
+                    grad.addColorStop(1, '#020617');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, 800, 800);
+
+                    // Shield border
+                    ctx.strokeStyle = '#34d399';
+                    ctx.lineWidth = 18;
+                    ctx.beginPath();
+                    ctx.moveTo(400, 140);
+                    ctx.lineTo(540, 200);
+                    ctx.lineTo(540, 330);
+                    ctx.quadraticCurveTo(540, 440, 400, 490);
+                    ctx.quadraticCurveTo(260, 440, 260, 330);
+                    ctx.lineTo(260, 200);
+                    ctx.closePath();
+                    ctx.stroke();
+
+                    // Checkmark
+                    ctx.strokeStyle = '#34d399';
+                    ctx.lineWidth = 24;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(340, 325);
+                    ctx.lineTo(385, 370);
+                    ctx.lineTo(470, 275);
+                    ctx.stroke();
+
+                    // Gold dot
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.arc(495, 220, 20, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Brand Title
+                    ctx.font = '900 54px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#34d399';
+                    ctx.fillText('Ai Raj Digital Helpline', 400, 580);
+
+                    ctx.font = '600 24px sans-serif';
+                    ctx.fillStyle = '#c7d2fe';
+                    ctx.fillText('CIBIL Clearance • Bank Unfreeze • A4 Petitions', 400, 635);
+
+                    canvas.toBlob((blob) => {
+                        if (blob) {
+                            resolve(new File([blob], 'ai-raj-digital-helpline-logo.png', { type: 'image/png' }));
+                        } else {
+                            resolve(null);
+                        }
+                    }, 'image/png');
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
         async function shareAppWithLogo() {
+            const btn = document.getElementById('share-friends-btn');
+            const lbl = document.getElementById('share-friends-label');
+            const dict = I18N[currentLang] || I18N.en;
+
             const appUrl = 'https://tamilrajs89.github.io/ai-raj-helpline/';
             const shareMsg = (config.shareText && config.shareText.trim() !== '')
                 ? config.shareText.trim()
                 : DEFAULT_CONFIG.shareText;
-            const fullText = `${shareMsg}\n\n👉 Open App: ${appUrl}`;
+            const fullCaptionText = `${shareMsg}\n\n👉 Open Website / App:\n${appUrl}`;
 
-            if (navigator.share) {
-                try {
+            if (btn) btn.disabled = true;
+            if (lbl) lbl.textContent = currentLang === 'en' ? '⏳ Preparing Logo Photo...' : '⏳ లోగో ఫోటో సిద్ధమవుతోంది...';
+
+            try {
+                const logoFile = await buildBrandLogoFile();
+                if (logoFile && navigator.canShare && navigator.canShare({ files: [logoFile] })) {
+                    await navigator.share({
+                        files: [logoFile],
+                        title: 'Ai Raj Digital Helpline',
+                        text: fullCaptionText
+                    });
+                    return;
+                }
+
+                if (navigator.share) {
                     await navigator.share({
                         title: 'Ai Raj Digital Helpline',
-                        text: shareMsg,
+                        text: fullCaptionText,
                         url: appUrl
                     });
                     return;
-                } catch (e) {}
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            } finally {
+                if (btn) btn.disabled = false;
+                if (lbl) lbl.textContent = dict.shareFriendsBtn;
             }
-            openExternalSafe(null, `https://wa.me/?text=${encodeURIComponent(fullText)}`);
+
+            // Desktop / Fallback WhatsApp Web Link
+            openExternalSafe(null, `https://wa.me/?text=${encodeURIComponent(fullCaptionText)}`);
         }
 
         // =========================================================
@@ -1686,7 +1794,6 @@
             if (letterSel) letterSel.value = currentLang;
         }
 
-        // Base64 Encoding / Decoding for Gemini API Key Protection
         function encodeKey(raw) {
             if (!raw) return "";
             if (!raw.startsWith('AIza')) return raw;
@@ -1737,7 +1844,6 @@
         });
 
         function applyConfigToUI() {
-            // Apply Custom Brand Logo if set
             const logoUrl = (config.logoUrl || '').trim();
             const splashImg = document.getElementById('splash-custom-logo');
             const splashSvg = document.getElementById('splash-default-svg');
@@ -2225,7 +2331,6 @@
                 missingBanner.classList.remove('hidden');
             }
 
-            // Intelligent Fallback (Supports New & Reply Follow-up Modes)
             if (!aiData || !Array.isArray(aiData.banks) || aiData.banks.length === 0) {
                 const combinedNotes = [textNote, followUpNote].filter(Boolean).join('\n');
                 const detectedBanks = detectFallbackBanks(combinedNotes, currentLang);
@@ -2483,7 +2588,6 @@
                 currentBank.unlocked = true;
             }
 
-            // Save Case State for 7-Day Daily Reminder & Weekly Check-in
             try {
                 if (requestMode === 'reply') {
                     markReplySubmitted();
@@ -2534,7 +2638,7 @@
             document.getElementById('cfg-pin').value = config.adminPin || '9700';
             document.getElementById('cfg-pg-url').value = config.pgUrl || '';
             document.getElementById('cfg-qr-img').value = config.qrImg || '';
-            document.getElementById('cfg-logo-url').value = config.logoUrl || '';
+            document.getElementById('cfg-logo-url').value = config.logoUrl || 'https://tamilrajs89.github.io/ai-raj-helpline/logo.png';
             document.getElementById('cfg-share-text').value = config.shareText || DEFAULT_CONFIG.shareText;
             document.getElementById('cfg-gromo-cibil').value = config.gromoScoreUrl || '';
             document.getElementById('cfg-gromo-loans').value = config.gromoLoansUrl || '';
