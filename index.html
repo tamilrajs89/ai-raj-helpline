@@ -3,7 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ai Raj Digital Helpline</title>
+    <title>Ai Raj Digital Helpline — CIBIL, Bank Unfreeze & Legal AI</title>
+    <meta name="description" content="Speak in Telugu or English or upload CIBIL PDF/Notice to generate official Bank Nodal Officer Emails & A4 Petitions instantly.">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Open Graph / WhatsApp Social Share Preview with Logo -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="🛡️ Ai Raj Digital Helpline — AI Mail & A4 Petition Studio">
+    <meta property="og:description" content="📊 CIBIL Clearance | 🏦 Bank Account Unfreeze | 📄 Police & Collector A4 Petitions | 💳 Loans & Free Credit Score">
+    <meta property="og:url" content="https://tamilrajs89.github.io/ai-raj-helpline/">
+    <meta id="og-image-meta" property="og:image" content="https://tamilrajs89.github.io/ai-raj-helpline/logo.png">
+
+    <!-- Dynamic PWA Manifest Link (Populated via JS for 1-Tap Chrome Install) -->
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Telugu -->
@@ -183,8 +197,9 @@
         <!-- Center Brand Logo & Title -->
         <div class="flex flex-col items-center text-center space-y-4 max-w-xs">
             <div class="splash-logo-glow w-24 h-24 rounded-3xl bg-gradient-to-br from-emerald-500 to-indigo-600 p-0.5 flex items-center justify-center">
-                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center">
-                    <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                    <img id="splash-custom-logo" src="" alt="Ai Raj Logo" class="hidden w-full h-full object-cover">
+                    <svg id="splash-default-svg" class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M32 6L10 15V31C10 45.2 19.4 58.3 32 62C44.6 58.3 54 45.2 54 31V15L32 6Z" fill="url(#shieldGrad)" fill-opacity="0.22" stroke="url(#shieldGrad)" stroke-width="3"></path>
                         <path d="M23 33L29 39L42 25" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
                         <circle cx="46" cy="18" r="4" fill="#FBBF24"></circle>
@@ -247,12 +262,13 @@
     <!-- ========================================================= -->
     <div class="app-shell">
 
-        <!-- TOP STICKY HEADER WITH TELUGU/EN TOGGLE & SMART WHATSAPP -->
+        <!-- TOP STICKY HEADER WITH TELUGU/EN TOGGLE, INSTALL & SMART WHATSAPP -->
         <header class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white sticky top-0 z-40 shadow-md border-b border-white/10">
             <div class="px-3.5 py-3 flex items-center justify-between gap-2">
                 <div onclick="showHomeView()" class="flex items-center gap-2 cursor-pointer min-w-0">
-                    <div class="w-9 h-9 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-shield-halved text-emerald-400 text-base"></i>
+                    <div class="w-9 h-9 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img id="header-custom-logo" src="" alt="Logo" class="hidden w-full h-full object-cover">
+                        <i id="header-default-icon" class="fa-solid fa-shield-halved text-emerald-400 text-base"></i>
                     </div>
                     <div class="min-w-0">
                         <h1 class="text-sm sm:text-base font-black tracking-tight leading-tight truncate">
@@ -263,6 +279,12 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- PWA Install App Button (Appears when installable or triggers guide) -->
+                    <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" aria-label="Install App" title="Install App" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-black px-2 py-1.5 rounded-xl flex items-center gap-1 shadow transition active:scale-95">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Install</span>
+                    </button>
+
                     <!-- Instant Bilingual Toggle Button (తెలుగు / EN) -->
                     <button id="lang-toggle-btn" type="button" onclick="toggleAppLanguage()" aria-label="Toggle Telugu or English" class="bg-white/15 hover:bg-white/25 border border-amber-300/60 text-white text-[11px] font-black px-2.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm transition active:scale-95">
                         <i class="fa-solid fa-language text-amber-300 text-sm"></i>
@@ -274,10 +296,10 @@
                         <span data-i18n="navHome">Home</span>
                     </button>
 
-                    <!-- Top Smart WhatsApp Help Button (Pre-filled Brand Message) -->
-                    <a id="header-wa-btn" href="https://wa.me/919700924018?text=Hello%20Ai%20Raj%20Digital%20Helpline!%20I%20need%20help%20regarding%20CIBIL%20Score%20%2F%20Loan%20%2F%20Bank%20Account%20Unfreeze%20%2F%20Legal%20Letter%20Drafting." onclick="openSmartWhatsApp(event)" aria-label="WhatsApp Help" class="w-9 h-9 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow transition active:scale-95" target="_blank" rel="noopener noreferrer">
+                    <!-- Top Smart WhatsApp Issue Selector Button -->
+                    <button type="button" id="header-wa-btn" onclick="openWhatsAppIssueModal()" aria-label="WhatsApp Help" class="w-9 h-9 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow transition active:scale-95">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                    </a>
+                    </button>
                 </div>
             </div>
         </header>
@@ -285,132 +307,164 @@
         <!-- ===================================================== -->
         <!-- HOME SCREEN VIEW                                      -->
         <!-- ===================================================== -->
-        <main id="home-view" class="flex-1 px-3.5 pt-3.5 pb-4 space-y-4 flex flex-col justify-between">
+        <main id="home-view" class="flex-1 px-3.5 pt-3.5 pb-4 space-y-3.5 flex flex-col justify-between">
 
-            <!-- 1. CLEAN FULL-WIDTH 5-POSTER AUTO-SLIDER (5s INTERVAL, NO < > ARROWS) -->
-            <div class="relative rounded-3xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900 select-none" ontouchstart="handleTouchStart(event)" ontouchend="handleTouchEnd(event)">
+            <!-- AUTO-REMINDER BANNER (7-DAY REPLY ALERT OR WEEKLY CHECK-IN) -->
+            <div id="smart-reminder-banner" class="hidden bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-2xl p-3 shadow-sm space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-start gap-2">
+                        <span id="rem-banner-icon" class="text-base mt-0.5">🔔</span>
+                        <div>
+                            <p id="rem-banner-title" class="text-xs font-black text-amber-950">7-Day Bank Reply Reminder</p>
+                            <p id="rem-banner-desc" class="text-[11px] text-slate-700 leading-snug mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="dismissReminderBanner()" class="text-slate-400 hover:text-slate-700 text-xs p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="openUnifiedTool('reply')" class="flex-1 bg-indigo-800 hover:bg-indigo-900 text-white text-[11px] font-black py-2 px-3 rounded-xl shadow transition">
+                        🔄 <span data-i18n="remUploadReplyBtn">Upload Bank Reply Now (₹49)</span>
+                    </button>
+                    <button type="button" onclick="markReplySubmitted()" class="bg-white border border-slate-300 text-slate-700 text-[10px] font-extrabold py-2 px-2.5 rounded-xl">
+                        ✅ <span data-i18n="remDoneBtn">Done</span>
+                    </button>
+                </div>
+            </div>
 
-                <div id="poster-track" style="transform: translateX(0%);">
-                    <!-- POSTER 1: CIBIL Clearance & Bank NOC Mails -->
-                    <div class="poster-slide cursor-pointer" onclick="handlePosterClick(1)">
-                        <img id="poster-img-1" src="" alt="CIBIL Clearance Mails" class="hidden w-full aspect-[16/9] object-cover">
-                        <div id="poster-art-1" class="w-full aspect-[16/9] bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-5 flex items-center justify-between gap-3">
-                            <div class="space-y-2 max-w-[68%]">
-                                <span class="inline-block bg-purple-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                                    AI MAIL DRAFT
-                                </span>
-                                <h2 id="poster-title-1" data-i18n="p1Title" class="text-base sm:text-lg font-black leading-snug">CIBIL Clearance &amp; Bank NOC Mails</h2>
-                                <p id="poster-desc-1" data-i18n="p1Desc" class="text-[11px] text-purple-100 leading-relaxed">Old loans still Open or mixed accounts? Send AI-drafted dispute emails to each bank.</p>
-                                <span class="inline-flex items-center gap-1.5 bg-white text-indigo-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
-                                    <span data-i18n="p1Cta">Open AI Tool</span>
-                                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i>
-                                </span>
+            <!-- 1. CLEAN FULL-WIDTH 5-POSTER AUTO-SLIDER (5s INTERVAL) -->
+            <div class="space-y-2">
+                <div class="relative rounded-3xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900 select-none" ontouchstart="handleTouchStart(event)" ontouchend="handleTouchEnd(event)">
+
+                    <div id="poster-track" style="transform: translateX(0%);">
+                        <!-- POSTER 1: CIBIL Clearance & Bank NOC Mails -->
+                        <div class="poster-slide cursor-pointer" onclick="handlePosterClick(1)">
+                            <img id="poster-img-1" src="" alt="CIBIL Clearance Mails" class="hidden w-full aspect-[16/9] object-cover">
+                            <div id="poster-art-1" class="w-full aspect-[16/9] bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-5 flex items-center justify-between gap-3">
+                                <div class="space-y-2 max-w-[68%]">
+                                    <span class="inline-block bg-purple-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                        AI MAIL DRAFT
+                                    </span>
+                                    <h2 id="poster-title-1" data-i18n="p1Title" class="text-base sm:text-lg font-black leading-snug">CIBIL Clearance &amp; Bank NOC Mails</h2>
+                                    <p id="poster-desc-1" data-i18n="p1Desc" class="text-[11px] text-purple-100 leading-relaxed">Old loans still Open or mixed accounts? Send AI-drafted dispute emails to each bank.</p>
+                                    <span class="inline-flex items-center gap-1.5 bg-white text-indigo-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
+                                        <span data-i18n="p1Cta">Open AI Tool</span>
+                                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i>
+                                    </span>
+                                </div>
+                                <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope-circle-check text-3xl text-emerald-300"></i>
+                                    <span class="text-[9px] font-extrabold text-purple-200 mt-1.5">NOC &amp; DISPUTE</span>
+                                </div>
                             </div>
-                            <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
-                                <i class="fa-solid fa-envelope-circle-check text-3xl text-emerald-300"></i>
-                                <span class="text-[9px] font-extrabold text-purple-200 mt-1.5">NOC &amp; DISPUTE</span>
+                        </div>
+
+                        <!-- POSTER 2: All Types of Loans & Credit Cards -->
+                        <div class="poster-slide cursor-pointer" onclick="handlePosterClick(2)">
+                            <img id="poster-img-2" src="" alt="All Loans &amp; Cards" class="hidden w-full aspect-[16/9] object-cover">
+                            <div id="poster-art-2" class="w-full aspect-[16/9] bg-gradient-to-br from-indigo-950 via-blue-900 to-slate-950 text-white p-5 flex items-center justify-between gap-3">
+                                <div class="space-y-2 max-w-[68%]">
+                                    <span class="inline-block bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                        GROMO PARTNER • by Rajkumar
+                                    </span>
+                                    <h2 id="poster-title-2" data-i18n="p2Title" class="text-base sm:text-lg font-black leading-snug">All Types of Loans &amp; Credit Cards</h2>
+                                    <p id="poster-desc-2" data-i18n="p2Desc" class="text-[11px] text-blue-100 leading-relaxed">Personal • Business • Home Loan • Credit &amp; Secured Cards • Savings A/c</p>
+                                    <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
+                                        <span data-i18n="p2Cta">Apply for Loan</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </span>
+                                </div>
+                                <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-hand-holding-dollar text-3xl text-amber-300"></i>
+                                    <span class="text-[9px] font-extrabold text-blue-200 mt-1.5">ALL LOANS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- POSTER 3: Free CIBIL Score Check -->
+                        <div class="poster-slide cursor-pointer" onclick="handlePosterClick(3)">
+                            <img id="poster-img-3" src="" alt="Free CIBIL Score" class="hidden w-full aspect-[16/9] object-cover">
+                            <div id="poster-art-3" class="w-full aspect-[16/9] bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-950 text-white p-5 flex items-center justify-between gap-3">
+                                <div class="space-y-2 max-w-[66%]">
+                                    <span class="inline-block bg-emerald-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                        100% FREE • SOFT CHECK
+                                    </span>
+                                    <h2 id="poster-title-3" data-i18n="p3Title" class="text-base sm:text-lg font-black leading-snug">Free CIBIL Score Check</h2>
+                                    <p id="poster-desc-3" data-i18n="p3Desc" class="text-[11px] text-emerald-100 leading-relaxed">Check your credit report &amp; loan eligibility in 1 minute with zero score impact.</p>
+                                    <span class="inline-flex items-center gap-1.5 bg-white text-emerald-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
+                                        <span data-i18n="p3Cta">Check Score Now</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </span>
+                                </div>
+                                <div class="w-24 h-24 rounded-full border-4 border-emerald-400/50 bg-white/10 flex flex-col items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-gauge-high text-2xl text-amber-300"></i>
+                                    <span class="text-lg font-black mt-0.5">750+</span>
+                                    <span class="text-[9px] font-bold text-emerald-200">CIBIL SCORE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- POSTER 4: Police, Collector & Municipal A4 Petitions -->
+                        <div class="poster-slide cursor-pointer" onclick="handlePosterClick(4)">
+                            <img id="poster-img-4" src="" alt="Instant A4 PDF" class="hidden w-full aspect-[16/9] object-cover">
+                            <div id="poster-art-4" class="w-full aspect-[16/9] bg-gradient-to-br from-rose-950 via-red-900 to-slate-950 text-white p-5 flex items-center justify-between gap-3">
+                                <div class="space-y-2 max-w-[68%]">
+                                    <span class="inline-block bg-rose-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                        INSTANT A4 PDF
+                                    </span>
+                                    <h2 id="poster-title-4" data-i18n="p4Title" class="text-base sm:text-lg font-black leading-snug">Police, Collector &amp; Municipal A4 Petitions</h2>
+                                    <p id="poster-desc-4" data-i18n="p4Desc" class="text-[11px] text-rose-100 leading-relaxed">Speak in Telugu or English to generate official A4 petition &amp; govt letters.</p>
+                                    <span class="inline-flex items-center gap-1.5 bg-white text-rose-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
+                                        <span data-i18n="p4Cta">Create A4 PDF</span>
+                                        <i class="fa-solid fa-file-pdf text-rose-600"></i>
+                                    </span>
+                                </div>
+                                <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-signature text-3xl text-amber-300"></i>
+                                    <span class="text-[9px] font-extrabold text-rose-200 mt-1.5">A4 PETITION</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- POSTER 5: Bank Account Unfreeze & Notice Reply -->
+                        <div class="poster-slide cursor-pointer" onclick="handlePosterClick(5)">
+                            <img id="poster-img-5" src="" alt="Account Unfreeze" class="hidden w-full aspect-[16/9] object-cover">
+                            <div id="poster-art-5" class="w-full aspect-[16/9] bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 text-white p-5 flex items-center justify-between gap-3">
+                                <div class="space-y-2 max-w-[68%]">
+                                    <span class="inline-block bg-cyan-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                        BANK UNFREEZE &amp; REPLY
+                                    </span>
+                                    <h2 id="poster-title-5" data-i18n="p5Title" class="text-base sm:text-lg font-black leading-snug">Bank Account Unfreeze &amp; Notice Reply</h2>
+                                    <p id="poster-desc-5" data-i18n="p5Desc" class="text-[11px] text-cyan-100 leading-relaxed">Cyber hold / account freeze or legal notice? Upload photo for instant resolution.</p>
+                                    <span class="inline-flex items-center gap-1.5 bg-cyan-400 text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
+                                        <span data-i18n="p5Cta">Resolve Now</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </span>
+                                </div>
+                                <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-unlock-keyhole text-3xl text-cyan-300"></i>
+                                    <span class="text-[9px] font-extrabold text-cyan-200 mt-1.5">UNFREEZE</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- POSTER 2: All Types of Loans & Credit Cards -->
-                    <div class="poster-slide cursor-pointer" onclick="handlePosterClick(2)">
-                        <img id="poster-img-2" src="" alt="All Loans &amp; Cards" class="hidden w-full aspect-[16/9] object-cover">
-                        <div id="poster-art-2" class="w-full aspect-[16/9] bg-gradient-to-br from-indigo-950 via-blue-900 to-slate-950 text-white p-5 flex items-center justify-between gap-3">
-                            <div class="space-y-2 max-w-[68%]">
-                                <span class="inline-block bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                                    GROMO PARTNER • by Rajkumar
-                                </span>
-                                <h2 id="poster-title-2" data-i18n="p2Title" class="text-base sm:text-lg font-black leading-snug">All Types of Loans &amp; Credit Cards</h2>
-                                <p id="poster-desc-2" data-i18n="p2Desc" class="text-[11px] text-blue-100 leading-relaxed">Personal • Business • Home Loan • Credit &amp; Secured Cards • Savings A/c</p>
-                                <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
-                                    <span data-i18n="p2Cta">Apply for Loan</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </span>
-                            </div>
-                            <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
-                                <i class="fa-solid fa-hand-holding-dollar text-3xl text-amber-300"></i>
-                                <span class="text-[9px] font-extrabold text-blue-200 mt-1.5">ALL LOANS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- POSTER 3: Free CIBIL Score Check -->
-                    <div class="poster-slide cursor-pointer" onclick="handlePosterClick(3)">
-                        <img id="poster-img-3" src="" alt="Free CIBIL Score" class="hidden w-full aspect-[16/9] object-cover">
-                        <div id="poster-art-3" class="w-full aspect-[16/9] bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-950 text-white p-5 flex items-center justify-between gap-3">
-                            <div class="space-y-2 max-w-[66%]">
-                                <span class="inline-block bg-emerald-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                                    100% FREE • SOFT CHECK
-                                </span>
-                                <h2 id="poster-title-3" data-i18n="p3Title" class="text-base sm:text-lg font-black leading-snug">Free CIBIL Score Check</h2>
-                                <p id="poster-desc-3" data-i18n="p3Desc" class="text-[11px] text-emerald-100 leading-relaxed">Check your credit report &amp; loan eligibility in 1 minute with zero score impact.</p>
-                                <span class="inline-flex items-center gap-1.5 bg-white text-emerald-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
-                                    <span data-i18n="p3Cta">Check Score Now</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </span>
-                            </div>
-                            <div class="w-24 h-24 rounded-full border-4 border-emerald-400/50 bg-white/10 flex flex-col items-center justify-center shrink-0">
-                                <i class="fa-solid fa-gauge-high text-2xl text-amber-300"></i>
-                                <span class="text-lg font-black mt-0.5">750+</span>
-                                <span class="text-[9px] font-bold text-emerald-200">CIBIL SCORE</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- POSTER 4: Police, Collector & Municipal A4 Petitions -->
-                    <div class="poster-slide cursor-pointer" onclick="handlePosterClick(4)">
-                        <img id="poster-img-4" src="" alt="Instant A4 PDF" class="hidden w-full aspect-[16/9] object-cover">
-                        <div id="poster-art-4" class="w-full aspect-[16/9] bg-gradient-to-br from-rose-950 via-red-900 to-slate-950 text-white p-5 flex items-center justify-between gap-3">
-                            <div class="space-y-2 max-w-[68%]">
-                                <span class="inline-block bg-rose-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                                    INSTANT A4 PDF
-                                </span>
-                                <h2 id="poster-title-4" data-i18n="p4Title" class="text-base sm:text-lg font-black leading-snug">Police, Collector &amp; Municipal A4 Petitions</h2>
-                                <p id="poster-desc-4" data-i18n="p4Desc" class="text-[11px] text-rose-100 leading-relaxed">Speak in Telugu or English to generate official A4 petition &amp; govt letters.</p>
-                                <span class="inline-flex items-center gap-1.5 bg-white text-rose-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
-                                    <span data-i18n="p4Cta">Create A4 PDF</span>
-                                    <i class="fa-solid fa-file-pdf text-rose-600"></i>
-                                </span>
-                            </div>
-                            <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
-                                <i class="fa-solid fa-file-signature text-3xl text-amber-300"></i>
-                                <span class="text-[9px] font-extrabold text-rose-200 mt-1.5">A4 PETITION</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- POSTER 5: Bank Account Unfreeze & Notice Reply -->
-                    <div class="poster-slide cursor-pointer" onclick="handlePosterClick(5)">
-                        <img id="poster-img-5" src="" alt="Account Unfreeze" class="hidden w-full aspect-[16/9] object-cover">
-                        <div id="poster-art-5" class="w-full aspect-[16/9] bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 text-white p-5 flex items-center justify-between gap-3">
-                            <div class="space-y-2 max-w-[68%]">
-                                <span class="inline-block bg-cyan-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                                    BANK UNFREEZE &amp; REPLY
-                                </span>
-                                <h2 id="poster-title-5" data-i18n="p5Title" class="text-base sm:text-lg font-black leading-snug">Bank Account Unfreeze &amp; Notice Reply</h2>
-                                <p id="poster-desc-5" data-i18n="p5Desc" class="text-[11px] text-cyan-100 leading-relaxed">Cyber hold / account freeze or legal notice? Upload photo for instant resolution.</p>
-                                <span class="inline-flex items-center gap-1.5 bg-cyan-400 text-slate-950 font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
-                                    <span data-i18n="p5Cta">Resolve Now</span>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </span>
-                            </div>
-                            <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center shrink-0">
-                                <i class="fa-solid fa-unlock-keyhole text-3xl text-cyan-300"></i>
-                                <span class="text-[9px] font-extrabold text-cyan-200 mt-1.5">UNFREEZE</span>
-                            </div>
-                        </div>
+                    <!-- Clean Bottom Dot Indicators Only -->
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2.5 py-1 rounded-full">
+                        <button type="button" onclick="goToSlide(0, event)" aria-label="Slide 1" class="sdot w-5 h-1.5 rounded-full bg-white transition-all"></button>
+                        <button type="button" onclick="goToSlide(1, event)" aria-label="Slide 2" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+                        <button type="button" onclick="goToSlide(2, event)" aria-label="Slide 3" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+                        <button type="button" onclick="goToSlide(3, event)" aria-label="Slide 4" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+                        <button type="button" onclick="goToSlide(4, event)" aria-label="Slide 5" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
                     </div>
                 </div>
 
-                <!-- Clean Bottom Dot Indicators Only -->
-                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2.5 py-1 rounded-full">
-                    <button type="button" onclick="goToSlide(0, event)" aria-label="Slide 1" class="sdot w-5 h-1.5 rounded-full bg-white transition-all"></button>
-                    <button type="button" onclick="goToSlide(1, event)" aria-label="Slide 2" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
-                    <button type="button" onclick="goToSlide(2, event)" aria-label="Slide 3" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
-                    <button type="button" onclick="goToSlide(3, event)" aria-label="Slide 4" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
-                    <button type="button" onclick="goToSlide(4, event)" aria-label="Slide 5" class="sdot w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
-                </div>
+                <!-- SHARE WITH FRIENDS & FAMILY BUTTON (BELOW 5-POSTER SLIDER) -->
+                <button type="button" onclick="shareAppWithLogo()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span data-i18n="shareFriendsBtn">📤 Share App with Friends &amp; Family</span>
+                </button>
             </div>
 
             <!-- 2. MIDDLE SECTION: AI DOCUMENT & MAIL STUDIO CARD -->
@@ -423,22 +477,22 @@
                 <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                     <!-- Left 3 Dotted Service Highlights -->
                     <ul class="space-y-2.5 text-left pl-0.5">
-                        <li onclick="openUnifiedTool()" class="cursor-pointer flex items-start gap-1.5 group">
+                        <li onclick="openUnifiedTool('new')" class="cursor-pointer flex items-start gap-1.5 group">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
                             <span data-i18n="dotL1" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">CIBIL Clearance Mails</span>
                         </li>
-                        <li onclick="openUnifiedTool()" class="cursor-pointer flex items-start gap-1.5 group">
+                        <li onclick="openUnifiedTool('new')" class="cursor-pointer flex items-start gap-1.5 group">
                             <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
                             <span data-i18n="dotL2" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">Bank Account Unfreeze</span>
                         </li>
-                        <li onclick="openUnifiedTool()" class="cursor-pointer flex items-start gap-1.5 group">
+                        <li onclick="openUnifiedTool('reply')" class="cursor-pointer flex items-start gap-1.5 group">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
-                            <span data-i18n="dotL3" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">Legal Notice Replies</span>
+                            <span data-i18n="dotL3" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">Bank Reply Follow-up</span>
                         </li>
                     </ul>
 
                     <!-- Center Compact Glowing Round Circle Button -->
-                    <button type="button" onclick="openUnifiedTool()" class="hero-orb-btn w-[136px] h-[136px] rounded-full bg-gradient-to-br from-indigo-800 via-blue-900 to-slate-950 border-[3px] border-amber-300 text-white flex flex-col items-center justify-center text-center p-3 transition transform hover:scale-105 active:scale-95 cursor-pointer shrink-0">
+                    <button type="button" onclick="openUnifiedTool('new')" class="hero-orb-btn w-[136px] h-[136px] rounded-full bg-gradient-to-br from-indigo-800 via-blue-900 to-slate-950 border-[3px] border-amber-300 text-white flex flex-col items-center justify-center text-center p-3 transition transform hover:scale-105 active:scale-95 cursor-pointer shrink-0">
                         <div class="flex items-center justify-center gap-1.5 text-lg text-amber-300 mb-1">
                             <i class="fa-solid fa-envelope-open-text"></i>
                             <span class="text-white/40 text-xs">+</span>
@@ -447,21 +501,21 @@
                         <span data-i18n="circleTitle" class="text-xs font-black leading-tight text-white">Mail Draft &amp; A4 PDF</span>
                         <span class="mt-1.5 inline-flex items-center gap-1 bg-emerald-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">
                             <i class="fa-solid fa-microphone"></i>
-                            <span data-i18n="circleTap">TAP AI</span>
+                            <span data-i18n="circleTap">TAP AI • ₹49</span>
                         </span>
                     </button>
 
                     <!-- Right 3 Dotted Service Highlights -->
                     <ul class="space-y-2.5 text-left pr-0.5">
-                        <li onclick="openUnifiedTool()" class="cursor-pointer flex items-start gap-1.5 group">
+                        <li onclick="openUnifiedTool('new')" class="cursor-pointer flex items-start gap-1.5 group">
                             <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
                             <span data-i18n="dotR1" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">Police &amp; Govt Petitions</span>
                         </li>
-                        <li onclick="openUnifiedTool()" class="cursor-pointer flex items-start gap-1.5 group">
+                        <li onclick="openUnifiedTool('new')" class="cursor-pointer flex items-start gap-1.5 group">
                             <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 shrink-0"></span>
                             <span data-i18n="dotR2" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">Voice &amp; Photo AI Reader</span>
                         </li>
-                        <li onclick="openUnifiedTool()" class="cursor-pointer flex items-start gap-1.5 group">
+                        <li onclick="openUnifiedTool('new')" class="cursor-pointer flex items-start gap-1.5 group">
                             <span class="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1.5 shrink-0"></span>
                             <span data-i18n="dotR3" class="text-[11px] font-bold text-slate-700 group-hover:text-indigo-800 leading-tight">Instant A4 PDF Print</span>
                         </li>
@@ -469,7 +523,7 @@
                 </div>
 
                 <!-- Subtle Caption Below Circle -->
-                <div onclick="openUnifiedTool()" class="cursor-pointer bg-slate-50 hover:bg-indigo-50/70 border border-slate-200/80 rounded-2xl py-2 px-3 text-center transition">
+                <div onclick="openUnifiedTool('new')" class="cursor-pointer bg-slate-50 hover:bg-indigo-50/70 border border-slate-200/80 rounded-2xl py-2 px-3 text-center transition">
                     <p data-i18n="heroBottomLine" class="text-[10.5px] font-extrabold text-slate-600">Speak in Telugu / English or Upload PDF/Photo • Preview Free First</p>
                 </div>
             </div>
@@ -551,15 +605,25 @@
                     <span data-i18n="backHome">Back to Home Screen</span>
                 </button>
                 <span class="text-[10px] font-black bg-indigo-100 text-indigo-900 px-2.5 py-1 rounded-full">
-                    MULTI-BANK AI STUDIO
+                    FLAT <span class="fee-label">₹49</span> / LETTER
                 </span>
+            </div>
+
+            <!-- REQUEST MODE SWITCHER: NEW APPLICATION VS BANK REPLY FOLLOW-UP -->
+            <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
+                <button type="button" id="mode-btn-new" onclick="setRequestMode('new')" class="bg-indigo-800 text-white shadow font-black text-xs py-2.5 px-2.5 rounded-xl transition">
+                    🆕 <span data-i18n="modeNewLabel">New Mail / A4</span> (<span class="fee-label">₹49</span>)
+                </button>
+                <button type="button" id="mode-btn-reply" onclick="setRequestMode('reply')" class="text-slate-700 font-extrabold text-xs py-2.5 px-2.5 rounded-xl transition">
+                    🔄 <span data-i18n="modeReplyLabel">Bank Reply / Follow-up</span> (<span class="fee-label">₹49</span>)
+                </button>
             </div>
 
             <!-- STEP 1: DOCUMENT / PDF UPLOAD & VOICE INPUT -->
             <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3.5">
                 <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-indigo-800 text-white text-xs font-black flex items-center justify-center shrink-0">1</span>
-                    <h2 data-i18n="step1Heading" class="text-sm font-black text-slate-900">Upload Document / PDF &amp; Speak Your Issue</h2>
+                    <h2 id="step1-dynamic-heading" data-i18n="step1Heading" class="text-sm font-black text-slate-900">Upload Document / PDF &amp; Speak Your Issue</h2>
                 </div>
 
                 <!-- File Upload Zone (PDF, JPG, PNG) -->
@@ -571,7 +635,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p data-i18n="uploadTitle" class="text-xs font-black text-slate-900 truncate">Upload PDF, JPG or PNG</p>
-                                <p id="unified-file-status" data-i18n="uploadHint" class="text-[10px] text-slate-500 truncate">CIBIL PDF, Bank Notice, Freeze SMS, Bill...</p>
+                                <p id="unified-file-status" data-i18n="uploadHint" class="text-[10px] text-slate-500 truncate">CIBIL PDF, Bank Reply, Freeze SMS, Notice...</p>
                             </div>
                         </div>
                         <span data-i18n="chooseBtn" class="bg-indigo-800 text-white text-[11px] font-extrabold px-3 py-2 rounded-xl shrink-0">Choose File</span>
@@ -620,7 +684,7 @@
 
                 <!-- Problem Description Text Box -->
                 <div>
-                    <textarea id="unified-text-input" rows="2" placeholder="Or type/edit your problem details here (e.g., IDFC &amp; Axis closed loans showing Open in CIBIL)..." class="w-full p-3 rounded-2xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-indigo-600"></textarea>
+                    <textarea id="unified-text-input" rows="2" placeholder="Or type/paste details or bank reply text here..." class="w-full p-3 rounded-2xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-indigo-600"></textarea>
                 </div>
 
                 <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
@@ -686,7 +750,7 @@
                 </div>
             </div>
 
-            <!-- STEP 3: MULTI-BANK MAIL QUEUE & PREVIEW-FIRST ₹99 PER-BANK FLOW -->
+            <!-- STEP 3: MULTI-BANK MAIL QUEUE & PREVIEW-FIRST ₹49 PER-BANK FLOW -->
             <div id="step3-preview-section" class="hidden space-y-4">
 
                 <!-- Multi-Bank Queue Header & Selector Tabs -->
@@ -702,7 +766,7 @@
                     </div>
 
                     <p class="text-[11px] font-semibold text-slate-600 leading-snug">
-                        <span data-i18n="multiBankNotePre">Each bank/department requires a separate official email &amp; A4 letter. Preview free below — unlock each for</span> <span class="font-black text-indigo-900 fee-label">₹99</span>.
+                        <span data-i18n="multiBankNotePre">Each bank/department requires a separate official email &amp; A4 letter. Preview free below — unlock each for</span> <span class="font-black text-indigo-900 fee-label">₹49</span>.
                     </p>
 
                     <!-- Dynamic Bank Queue Tabs (Bank 1, Bank 2, Bank 3...) -->
@@ -734,7 +798,7 @@
                     <!-- Locked Email Action -->
                     <div id="email-locked-actions">
                         <button type="button" onclick="openPaymentModal()" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg text-xs sm:text-sm transition active:scale-95">
-                            ✉️ <span data-i18n="sendGmailPayBtn">Send via Gmail</span> (<span class="fee-label">₹99</span>)
+                            ✉️ <span data-i18n="sendGmailPayBtn">Send via Gmail</span> (<span class="fee-label">₹49</span>)
                         </button>
                     </div>
 
@@ -767,7 +831,7 @@
                     <!-- Locked A4 Action -->
                     <div id="a4-locked-actions">
                         <button type="button" onclick="openPaymentModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg text-xs sm:text-sm transition active:scale-95">
-                            📄 <span data-i18n="downloadA4PayBtn">Download A4 PDF</span> (<span class="fee-label">₹99</span>)
+                            📄 <span data-i18n="downloadA4PayBtn">Download A4 PDF</span> (<span class="fee-label">₹49</span>)
                         </button>
                     </div>
 
@@ -778,12 +842,35 @@
                     </div>
                 </div>
 
-                <!-- NEXT BANK QUEUE UPSELL BANNER (MAXIMIZES PER-BANK REVENUE) -->
+                <!-- POST-UNLOCK 7-DAY REPLY REMINDER & CASE REGISTRATION CARD -->
+                <div id="post-unlock-reminder-card" class="hidden bg-indigo-50 border-2 border-indigo-300 rounded-3xl p-4 space-y-2.5">
+                    <div class="flex items-start gap-2">
+                        <span class="text-base">🔔</span>
+                        <div>
+                            <p data-i18n="postUnlockTitle" class="text-xs font-black text-indigo-950">7-Day Bank Reply Follow-up Reminder</p>
+                            <p data-i18n="postUnlockDesc" class="text-[11px] text-slate-700 leading-snug mt-0.5">
+                                After sending your email, once the bank replies in 7 days, upload their reply here for an AI Reply / RBI Ombudsman escalation (₹49).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="registerCaseOnWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] py-2.5 px-2.5 rounded-xl shadow flex items-center justify-center gap-1 transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span data-i18n="regWaBtn">WhatsApp Reminder</span>
+                        </button>
+                        <button type="button" onclick="addSevenDayCalendarAlert()" class="bg-white hover:bg-slate-100 border border-indigo-300 text-indigo-900 font-black text-[11px] py-2.5 px-2.5 rounded-xl flex items-center justify-center gap-1 transition">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span data-i18n="addCalBtn">7-Day Calendar Alert</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NEXT BANK QUEUE UPSELL BANNER -->
                 <div id="next-bank-upsell-card" class="hidden bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <span class="text-[10px] font-black uppercase tracking-wider text-amber-800">NEXT PENDING BANK</span>
                         <p id="next-bank-upsell-text" class="text-xs font-black text-slate-900 mt-0.5 leading-snug">
-                            Next: Unlock &amp; Send Bank 2 Mail (₹99)
+                            Next: Unlock &amp; Send Bank 2 Mail (₹49)
                         </p>
                     </div>
                     <button type="button" onclick="switchToNextLockedBank()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-2xl shadow shrink-0 transition active:scale-95">
@@ -808,7 +895,56 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- ₹99 PER-BANK CHECKOUT MODAL (MERCHANT GATEWAY + QR)       -->
+    <!-- WHATSAPP ISSUE SELECTOR MODAL (PRO EMOJI ENQUIRY)         -->
+    <!-- ========================================================= -->
+    <div id="wa-issue-modal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-[400px] w-full p-5 shadow-2xl space-y-3.5 relative">
+            <button type="button" onclick="closeModal('wa-issue-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-1">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 data-i18n="waModalTitle" class="text-base font-black text-slate-900">Select Your Issue for WhatsApp</h3>
+                <p data-i18n="waModalSub" class="text-[11px] text-slate-500">Choose your problem below to send a clear message to our team:</p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <button type="button" onclick="sendCategorizedWhatsApp('cibil')" class="w-full text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 p-3 rounded-2xl flex items-center gap-3 transition">
+                    <span class="text-lg">📊</span>
+                    <div>
+                        <p class="font-black text-slate-900">CIBIL Score &amp; Loan NOC Clearance</p>
+                        <p class="text-[10px] text-slate-500">Closed loan showing Open / Wrong overdue / Dispute</p>
+                    </div>
+                </button>
+                <button type="button" onclick="sendCategorizedWhatsApp('unfreeze')" class="w-full text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 p-3 rounded-2xl flex items-center gap-3 transition">
+                    <span class="text-lg">🏦</span>
+                    <div>
+                        <p class="font-black text-slate-900">Bank Account Unfreeze / Cyber Hold</p>
+                        <p class="text-[10px] text-slate-500">Account freeze removal &amp; bank representation</p>
+                    </div>
+                </button>
+                <button type="button" onclick="sendCategorizedWhatsApp('petition')" class="w-full text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 p-3 rounded-2xl flex items-center gap-3 transition">
+                    <span class="text-lg">📄</span>
+                    <div>
+                        <p class="font-black text-slate-900">Police, Collector &amp; Legal A4 Petition</p>
+                        <p class="text-[10px] text-slate-500">Official Telugu/English A4 application &amp; notice reply</p>
+                    </div>
+                </button>
+                <button type="button" onclick="sendCategorizedWhatsApp('loans')" class="w-full text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 p-3 rounded-2xl flex items-center gap-3 transition">
+                    <span class="text-lg">💳</span>
+                    <div>
+                        <p class="font-black text-slate-900">New Loan / Credit Card Enquiry</p>
+                        <p class="text-[10px] text-slate-500">Personal, Business, Home Loan &amp; Secured Cards</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ₹49 PER-BANK CHECKOUT MODAL (MERCHANT GATEWAY + QR)       -->
     <!-- ========================================================= -->
     <div id="payment-modal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-[420px] w-full p-5 shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto">
@@ -821,7 +957,7 @@
                     100% SECURE PAYMENT
                 </span>
                 <h3 class="text-lg font-black text-slate-900 pt-1">
-                    <span id="pay-modal-bank-name">Unlock Bank Letter</span> — <span class="fee-label">₹99</span>
+                    <span id="pay-modal-bank-name">Unlock Bank Letter</span> — <span class="fee-label">₹49</span>
                 </h3>
                 <p data-i18n="payModalSub" class="text-[11px] text-slate-500">Unlocks Gmail Send, Copy &amp; A4 PDF Print for this specific bank/authority</p>
             </div>
@@ -835,9 +971,9 @@
             <!-- Merchant Checkout Link -->
             <div id="pg-link-box" class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 text-center space-y-2">
                 <p data-i18n="pgGatewayHint" class="text-[11px] font-bold text-indigo-950">Pay online via Secure Payment Gateway:</p>
-                <a id="pg-checkout-btn" href="https://wa.me/919700924018?text=Hello%20Ai%20Raj%20Digital%20Helpline!%20I%20want%20to%20pay%20%E2%82%B999%20service%20fee." onclick="openExternalSafe(event, this.href)" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-black py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 text-xs sm:text-sm transition active:scale-95" target="_blank" rel="noopener noreferrer">
+                <a id="pg-checkout-btn" href="https://wa.me/919700924018?text=Hello%20Ai%20Raj%20Digital%20Helpline!%20I%20want%20to%20pay%20%E2%82%B949%20service%20fee." onclick="openExternalSafe(event, this.href)" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-black py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 text-xs sm:text-sm transition active:scale-95" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-credit-card"></i>
-                    <span><span data-i18n="openPgBtn">Pay</span> <span class="fee-label">₹99</span> <span data-i18n="viaPgSuffix">via Payment Gateway</span></span>
+                    <span><span data-i18n="openPgBtn">Pay</span> <span class="fee-label">₹49</span> <span data-i18n="viaPgSuffix">via Payment Gateway</span></span>
                 </a>
             </div>
 
@@ -845,7 +981,7 @@
             <div class="space-y-2 pt-1">
                 <input type="text" id="utr-input" placeholder="Enter Transaction ID / UTR Number (Optional)" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs text-center outline-none focus:ring-2 focus:ring-emerald-500">
                 <button type="button" onclick="confirmPaymentUnlock()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg text-xs sm:text-sm transition active:scale-95">
-                    ✅ <span data-i18n="paidConfirmPre">I Have Completed</span> <span class="fee-label">₹99</span> <span data-i18n="paidConfirmPost">Payment — Unlock Now</span>
+                    ✅ <span data-i18n="paidConfirmPre">I Have Completed</span> <span class="fee-label">₹49</span> <span data-i18n="paidConfirmPost">Payment — Unlock Now</span>
                 </button>
             </div>
 
@@ -878,7 +1014,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- SECRET ADMIN PANEL MODAL (HIDDEN BY DEFAULT)              -->
+    <!-- SECRET ADMIN PANEL MODAL (COMPLETE SETTINGS LIST)         -->
     <!-- ========================================================= -->
     <div id="admin-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl max-w-[460px] w-full p-5 shadow-2xl space-y-4 relative max-h-[92vh] overflow-y-auto">
@@ -889,7 +1025,7 @@
             <div>
                 <h3 class="text-base font-black text-slate-900">🔐 Admin Control Panel</h3>
                 <p class="text-[11px] text-slate-500 mt-0.5">
-                    Configure Gemini API Key, Per-Bank Fee, Payment Gateway, Merchant QR, GroMo Links &amp; 5 Posters.
+                    Manage Gemini AI Key, Flat ₹49 Fee, Brand Logo, Share Text, QR, GroMo &amp; 5 Posters.
                 </p>
             </div>
 
@@ -898,17 +1034,17 @@
                 <label class="block font-black text-indigo-950">1. Gemini API Key (Base64 Encoded in Export)</label>
                 <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-indigo-600">
                 <p class="text-[10px] text-indigo-800 leading-snug">
-                    * Stored Base64-encoded inside exported HTML so it is never exposed as plaintext.
+                    * Required for reading uploaded PDFs, images &amp; voice notes in real time.
                 </p>
             </div>
 
-            <!-- 2. Payment Settings, Merchant QR & Partner Links -->
+            <!-- 2. Flat Fee, WhatsApp & Admin PIN -->
             <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5 text-xs">
-                <p class="font-black text-emerald-950">2. Per-Bank Fee, Payment Gateway, QR &amp; GroMo Links</p>
+                <p class="font-black text-emerald-950">2. Pricing, Payment Gateway &amp; Merchant QR</p>
                 <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Fee / Bank (₹)</label>
-                        <input type="number" id="cfg-fee" placeholder="99" class="w-full p-2 rounded-xl border border-slate-300 bg-white outline-none">
+                        <label class="block font-bold text-slate-700 mb-1">Fee / Letter (₹)</label>
+                        <input type="number" id="cfg-fee" placeholder="49" class="w-full p-2 rounded-xl border border-slate-300 bg-white outline-none">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">WhatsApp</label>
@@ -933,6 +1069,25 @@
                     </div>
                     <input type="text" id="cfg-qr-img" placeholder="QR Image URL or upload above" class="w-full p-2 rounded-xl border border-slate-300 bg-white outline-none text-[11px]">
                 </div>
+            </div>
+
+            <!-- 3. Brand Logo, PWA Icon & WhatsApp Share Text -->
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2.5 text-xs">
+                <p class="font-black text-amber-950">3. App Logo (Install Icon &amp; WhatsApp Share) &amp; Partner Links</p>
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="font-bold text-slate-700">Brand Logo URL / Upload:</label>
+                        <label class="cursor-pointer bg-amber-600 hover:bg-amber-700 text-white font-extrabold px-2.5 py-1 rounded-lg text-[10px]">
+                            🖼️ Upload Logo
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadBrandLogo(event)">
+                        </label>
+                    </div>
+                    <input type="text" id="cfg-logo-url" placeholder="https://tamilrajs89.github.io/ai-raj-helpline/logo.png" class="w-full p-2 rounded-xl border border-slate-300 bg-white outline-none text-[11px]">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Friends &amp; Family Share Message:</label>
+                    <textarea id="cfg-share-text" rows="2" placeholder="Custom WhatsApp share text..." class="w-full p-2 rounded-xl border border-slate-300 bg-white outline-none text-[11px]"></textarea>
+                </div>
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">GroMo CIBIL Score URL</label>
                     <input type="text" id="cfg-gromo-cibil" placeholder="https://sales.gromo.in/..." class="w-full p-2 rounded-xl border border-slate-300 bg-white outline-none text-[11px]">
@@ -943,13 +1098,13 @@
                 </div>
             </div>
 
-            <!-- 3. 5-Poster Manager -->
+            <!-- 4. 5-Poster Manager -->
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 text-xs">
-                <p class="font-black text-slate-900">3. 5-Poster Auto-Slider Manager (5s Interval)</p>
+                <p class="font-black text-slate-900">4. 5-Poster Auto-Slider Manager (5s Interval)</p>
                 <div id="admin-posters-list" class="space-y-2.5"></div>
             </div>
 
-            <!-- 4. Save & Export Buttons for GitHub Pages -->
+            <!-- 5. Save & Export Buttons for GitHub Pages -->
             <div class="space-y-2 pt-1">
                 <button type="button" onclick="saveAdminLocally()" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-black py-3 rounded-2xl text-xs shadow transition active:scale-95">
                     💾 Save Settings Locally
@@ -987,59 +1142,63 @@
     <script>
         /* EMBEDDED_CONFIG_START */
         const DEFAULT_CONFIG = {
-        "posters": [
+            "posters": [
                 {
-                        "label": "Poster 1 (CIBIL Clearance Mails)",
-                        "title": "CIBIL Clearance & Bank NOC Mails",
-                        "desc": "Old loans still Open or mixed accounts? Send AI-drafted dispute emails to each bank.",
-                        "img": "",
-                        "link": ""
+                    "label": "Poster 1 (CIBIL Clearance Mails)",
+                    "title": "CIBIL Clearance & Bank NOC Mails",
+                    "desc": "Old loans still Open or mixed accounts? Send AI-drafted dispute emails to each bank.",
+                    "img": "",
+                    "link": ""
                 },
                 {
-                        "label": "Poster 2 (All Loans & Cards)",
-                        "title": "All Types of Loans & Credit Cards",
-                        "desc": "Personal • Business • Home Loan • Credit & Secured Cards • Savings A/c",
-                        "img": "",
-                        "link": "https://sales.gromo.in/gp-website/g/2VKPmohRleaCOII41ivlh"
+                    "label": "Poster 2 (All Loans & Cards)",
+                    "title": "All Types of Loans & Credit Cards",
+                    "desc": "Personal • Business • Home Loan • Credit & Secured Cards • Savings A/c",
+                    "img": "",
+                    "link": "https://sales.gromo.in/gp-website/g/2VKPmohRleaCOII41ivlh"
                 },
                 {
-                        "label": "Poster 3 (Free CIBIL Score)",
-                        "title": "Free CIBIL Score Check",
-                        "desc": "Check your credit report & loan eligibility in 1 minute with zero score impact.",
-                        "img": "",
-                        "link": "https://sales.gromo.in/c/2VKPmohRleaCOII41ivlh?version=0.0.1"
+                    "label": "Poster 3 (Free CIBIL Score)",
+                    "title": "Free CIBIL Score Check",
+                    "desc": "Check your credit report & loan eligibility in 1 minute with zero score impact.",
+                    "img": "",
+                    "link": "https://sales.gromo.in/c/2VKPmohRleaCOII41ivlh?version=0.0.1"
                 },
                 {
-                        "label": "Poster 4 (Police & Govt A4 PDF)",
-                        "title": "Police, Collector & Municipal A4 Petitions",
-                        "desc": "Speak in Telugu or English to generate official A4 petition & govt letters.",
-                        "img": "",
-                        "link": ""
+                    "label": "Poster 4 (Police & Govt A4 PDF)",
+                    "title": "Police, Collector & Municipal A4 Petitions",
+                    "desc": "Speak in Telugu or English to generate official A4 petition & govt letters.",
+                    "img": "",
+                    "link": ""
                 },
                 {
-                        "label": "Poster 5 (Bank Account Unfreeze)",
-                        "title": "Bank Account Unfreeze & Notice Reply",
-                        "desc": "Cyber hold / account freeze or legal notice? Upload photo for instant resolution.",
-                        "img": "",
-                        "link": ""
+                    "label": "Poster 5 (Bank Account Unfreeze)",
+                    "title": "Bank Account Unfreeze & Notice Reply",
+                    "desc": "Cyber hold / account freeze or legal notice? Upload photo for instant resolution.",
+                    "img": "",
+                    "link": ""
                 }
-        ],
-        "gromoScoreUrl": "https://sales.gromo.in/c/2VKPmohRleaCOII41ivlh?version=0.0.1",
-        "gromoLoansUrl": "https://sales.gromo.in/gp-website/g/2VKPmohRleaCOII41ivlh",
-        "encodedApiKey": "",
-        "pgUrl": "",
-        "qrImg": "",
-        "fee": "99",
-        "waNumber": "919700924018",
-        "adminPin": "9700"
-};
+            ],
+            "gromoScoreUrl": "https://sales.gromo.in/c/2VKPmohRleaCOII41ivlh?version=0.0.1",
+            "gromoLoansUrl": "https://sales.gromo.in/gp-website/g/2VKPmohRleaCOII41ivlh",
+            "encodedApiKey": "",
+            "pgUrl": "",
+            "qrImg": "",
+            "logoUrl": "",
+            "shareText": "🛡️ *Ai Raj Digital Helpline*\n📊 CIBIL Clearance & Bank NOC Mails\n🏦 Bank Account Unfreeze & Notice Reply\n📄 Police, Collector & Municipal A4 Petitions\n💳 All Loans & Free CIBIL Score Check\n\n🎙️ తెలుగులో మాట్లాడండి — AI వెంటనే మీ లెటర్ & మెయిల్ సిద్ధం చేస్తుంది!",
+            "fee": "49",
+            "waNumber": "919700924018",
+            "adminPin": "9700"
+        };
         /* EMBEDDED_CONFIG_END */
 
         let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         let currentLang = 'en';
+        let requestMode = 'new'; // 'new' or 'reply'
         let currentSlide = 0;
         let sliderTimer = null;
         let touchStartX = 0;
+        let deferredInstallPrompt = null;
 
         // Primary & Follow-up Document State
         let primaryFileBase64 = null;
@@ -1065,12 +1224,18 @@
         let isSpeaking = false;
         let lastBlockedUrl = "";
 
+        // Default Built-in SVG Shield Icon Data URL for PWA Manifest & Share
+        const DEFAULT_SVG_LOGO_DATA = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0f172a"/><path d="M256 64L96 132V252C96 362 164 464 256 492C348 464 416 362 416 252V132L256 64Z" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="24"/><path d="M188 264L236 312L332 204" stroke="#34d399" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="360" cy="148" r="28" fill="#fbbf24"/></svg>`);
+
         // Complete English <-> Telugu Bilingual Dictionary
         const I18N = {
             en: {
                 brandSub: "Digital Helpline",
                 brandTagline: "CIBIL Clearance & Legal Petition AI",
                 navHome: "Home",
+                shareFriendsBtn: "📤 Share App with Friends & Family",
+                remUploadReplyBtn: "Upload Bank Reply Now (₹49)",
+                remDoneBtn: "Done",
                 p1Title: "CIBIL Clearance & Bank NOC Mails",
                 p1Desc: "Old loans still Open or mixed accounts? Send AI-drafted dispute emails to each bank.",
                 p1Cta: "Open AI Tool",
@@ -1089,9 +1254,9 @@
                 studioBadge: "✨ AI DOCUMENT & MAIL STUDIO",
                 dotL1: "CIBIL Clearance Mails",
                 dotL2: "Bank Account Unfreeze",
-                dotL3: "Legal Notice Replies",
+                dotL3: "Bank Reply Follow-up",
                 circleTitle: "Mail Draft & A4 PDF",
-                circleTap: "TAP AI",
+                circleTap: "TAP AI • ₹49",
                 dotR1: "Police & Govt Petitions",
                 dotR2: "Voice & Photo AI Reader",
                 dotR3: "Instant A4 PDF Print",
@@ -1107,15 +1272,18 @@
                 pdfPortal3: "3. OneScore (Free CIBIL & Experian)",
                 pdfPortal4: "4. Equifax India (Credit Report)",
                 backHome: "Back to Home Screen",
+                modeNewLabel: "New Mail / A4",
+                modeReplyLabel: "Bank Reply / Follow-up",
                 step1Heading: "Upload Document / PDF & Speak Your Issue",
+                step1ReplyHeading: "Upload Bank Reply / Screenshot & Speak Update",
                 uploadTitle: "Upload PDF, JPG or PNG",
-                uploadHint: "CIBIL PDF, Bank Notice, Freeze SMS, Bill...",
+                uploadHint: "CIBIL PDF, Bank Reply, Freeze SMS, Notice...",
                 chooseBtn: "Choose File",
                 removeBtn: "Remove",
                 micHeading: "🎙️ Speak Your Problem Clearly (Voice Input)",
                 micBtnStart: "🎙️ Tap to Speak Problem",
                 micResetBtn: "Reset",
-                textPlaceholder: "Or type/edit your problem details here (e.g., IDFC & Axis closed loans showing Open in CIBIL)...",
+                textPlaceholder: "Or type/paste your problem or bank reply details here...",
                 letterLangLabel: "A4 Letter Language:",
                 analyzeBtn: "✨ Analyze with AI",
                 step2Heading: "AI Analysis & Voice Guidance",
@@ -1138,6 +1306,12 @@
                 downloadA4PayBtn: "Download A4 PDF",
                 printA4Btn: "🖨️ Save / Print A4 PDF",
                 copyLetterBtn: "📋 Copy Letter",
+                postUnlockTitle: "7-Day Bank Reply Follow-up Reminder",
+                postUnlockDesc: "After sending your email, once the bank replies in 7 days, upload their reply here for an AI Reply / RBI Ombudsman escalation (₹49).",
+                regWaBtn: "WhatsApp Reminder",
+                addCalBtn: "7-Day Calendar Alert",
+                waModalTitle: "Select Your Issue for WhatsApp",
+                waModalSub: "Choose your problem below to send a clear message to our team:",
                 payModalSub: "Unlocks Gmail Send, Copy & A4 PDF Print for this specific bank/authority",
                 scanQrText: "Scan QR via PhonePe / GPay / Paytm:",
                 pgGatewayHint: "Pay online via Secure Payment Gateway:",
@@ -1152,6 +1326,9 @@
                 brandSub: "డిజిటల్ హెల్ప్‌లైన్",
                 brandTagline: "సిబిల్ క్లియరెన్స్ & లీగల్ పిటిషన్ AI",
                 navHome: "హోమ్",
+                shareFriendsBtn: "📤 ఫ్రెండ్స్ & ఫ్యామిలీకి యాప్ షేర్ చేయండి",
+                remUploadReplyBtn: "బ్యాంక్ రిప్లై అప్‌లోడ్ చేయండి (₹49)",
+                remDoneBtn: "పూర్తయింది",
                 p1Title: "సిబిల్ క్లియరెన్స్ & బ్యాంక్ NOC మెయిల్స్",
                 p1Desc: "పాత లోన్లు Open అని ఉన్నా, ఇతరుల లోన్లు కలిసినా ప్రతి బ్యాంకుకు విడిగా AI మెయిల్స్ పంపండి.",
                 p1Cta: "AI టూల్ ఓపెన్ చేయండి",
@@ -1170,9 +1347,9 @@
                 studioBadge: "✨ AI డాక్యుమెంట్ & మెయిల్ స్టూడియో",
                 dotL1: "సిబిల్ క్లియరెన్స్ మెయిల్స్",
                 dotL2: "బ్యాంక్ అకౌంట్ అన్‌ఫ్రీజ్",
-                dotL3: "లీగల్ నోటీసు రిప్లైలు",
+                dotL3: "బ్యాంక్ రిప్లై ఫాలో-అప్",
                 circleTitle: "మెయిల్ డ్రాఫ్ట్ & A4 PDF",
-                circleTap: "AI టూల్",
+                circleTap: "AI టూల్ • ₹49",
                 dotR1: "పోలీస్ & ప్రభుత్వ దరఖాస్తు",
                 dotR2: "వాయిస్ & ఫోటో AI రీడర్",
                 dotR3: "తక్షణ A4 PDF ప్రింట్",
@@ -1188,15 +1365,18 @@
                 pdfPortal3: "3. OneScore (ఉచిత CIBIL & Experian)",
                 pdfPortal4: "4. Equifax India (క్రెడిట్ రిపోర్ట్)",
                 backHome: "హోమ్ స్క్రీన్‌కు వెళ్ళండి",
+                modeNewLabel: "కొత్త మెయిల్ / A4",
+                modeReplyLabel: "బ్యాంక్ రిప్లై / ఫాలో-అప్",
                 step1Heading: "డాక్యుమెంట్ / PDF అప్‌లోడ్ & తెలుగులో మాట్లాడండి",
+                step1ReplyHeading: "బ్యాంక్ రిప్లై స్క్రీన్‌షాట్ అప్‌లోడ్ & మాట్లాడండి",
                 uploadTitle: "PDF, JPG లేదా PNG అప్‌లోడ్ చేయండి",
-                uploadHint: "సిబిల్ PDF, బ్యాంక్ నోటీసు, ఫ్రీజ్ SMS, బిల్లు...",
+                uploadHint: "సిబిల్ PDF, బ్యాంక్ రిప్లై, ఫ్రీజ్ SMS, నోటీసు...",
                 chooseBtn: "ఎంచుకోండి",
                 removeBtn: "తొలగించు",
                 micHeading: "🎙️ సమస్యను తెలుగులో మాట్లాడండి (Voice Input)",
                 micBtnStart: "🎙️ సమస్యను మాట్లాడండి",
                 micResetBtn: "మళ్లీ",
-                textPlaceholder: "లేదా మీ సమస్యను ఇక్కడ రాయండి (ఉదా: IDFC & Axis లోన్లు క్లోజ్ అయినా సిబిల్‌లో Open అని ఉన్నాయి)...",
+                textPlaceholder: "లేదా మీ సమస్యను లేదా బ్యాంక్ రిప్లై మెసేజ్ ఇక్కడ పేస్ట్ చేయండి...",
                 letterLangLabel: "A4 లెటర్ భాష:",
                 analyzeBtn: "✨ AI తో విశ్లేషించండి",
                 step2Heading: "AI విశ్లేషణ & వాయిస్ వివరణ",
@@ -1219,6 +1399,12 @@
                 downloadA4PayBtn: "A4 PDF డౌన్‌లోడ్ చేయండి",
                 printA4Btn: "🖨️ A4 PDF సేవ్ / ప్రింట్",
                 copyLetterBtn: "📋 లెటర్ కాపీ",
+                postUnlockTitle: "7 రోజుల బ్యాంక్ రిప్లై ఫాలో-అప్ రిమైండర్",
+                postUnlockDesc: "మీరు మెయిల్ పంపిన 7 రోజుల తర్వాత బ్యాంక్ నుండి రిప్లై రాగానే, ఆ రిప్లైని ఇక్కడ అప్‌లోడ్ చేసి తదుపరి సమాధానం (₹49) పొందండి.",
+                regWaBtn: "WhatsApp రిమైండర్",
+                addCalBtn: "7-Day క్యాలెండర్ అలర్ట్",
+                waModalTitle: "మీ సమస్యను ఎంచుకోండి (WhatsApp)",
+                waModalSub: "కింది ఆప్షన్లలో మీ సమస్యను ఎంచుకుంటే మాకు స్పష్టమైన మెసేజ్ వస్తుంది:",
                 payModalSub: "ఈ బ్యాంక్/అధికారి కోసం Gmail Send, Copy & A4 PDF Print అన్‌లాక్ అవుతాయి",
                 scanQrText: "PhonePe / GPay / Paytm ద్వారా QR స్కాన్ చేయండి:",
                 pgGatewayHint: "ఆన్‌లైన్ పేమెంట్ గేట్‌వే ద్వారా చెల్లించడానికి:",
@@ -1230,6 +1416,220 @@
                 demoUnlockBtn: "⚡ Preview Test Unlock (టెస్టింగ్ కోసం ఇప్పుడే అన్‌లాక్ చేయండి)"
             }
         };
+
+        // =========================================================
+        // PWA MANIFEST & SERVICE WORKER SETUP (FOR INSTALL APP)
+        // =========================================================
+        function initPwaSupport() {
+            const iconHref = (config.logoUrl && config.logoUrl.trim() !== '') ? config.logoUrl.trim() : DEFAULT_SVG_LOGO_DATA;
+            const manifestObj = {
+                name: "Ai Raj Digital Helpline",
+                short_name: "Ai Raj Helpline",
+                description: "AI-Powered CIBIL Clearance, Bank Unfreeze & A4 Legal Petitions",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#0f172a",
+                icons: [
+                    {
+                        src: iconHref,
+                        sizes: "192x192",
+                        type: iconHref.startsWith("data:image/svg") ? "image/svg+xml" : "image/png",
+                        purpose: "any maskable"
+                    },
+                    {
+                        src: iconHref,
+                        sizes: "512x512",
+                        type: iconHref.startsWith("data:image/svg") ? "image/svg+xml" : "image/png",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+
+            try {
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                document.getElementById('pwa-manifest-link').setAttribute('href', manifestUrl);
+                document.getElementById('apple-touch-icon-link').setAttribute('href', iconHref);
+            } catch (e) {}
+
+            // Register lightweight Service Worker if supported over HTTPS
+            if ('serviceWorker' in navigator && location.protocol === 'https:') {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', (e) => {});
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (e) {}
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        async function triggerPwaInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    document.getElementById('pwa-install-btn').classList.add('hidden');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                showToast(currentLang === 'en'
+                    ? 'Tap browser menu (⋮) → "Add to Home screen" to install!'
+                    : 'బ్రౌజర్ మెనూ (⋮) నొక్కి "Add to Home screen" ద్వారా ఇన్‌స్టాల్ చేసుకోండి!', 'info');
+            }
+        }
+
+        // =========================================================
+        // 7-DAY DAILY REMINDER & WEEKLY CHECK-IN ENGINE
+        // =========================================================
+        function evaluateSmartReminders() {
+            const banner = document.getElementById('smart-reminder-banner');
+            const titleEl = document.getElementById('rem-banner-title');
+            const descEl = document.getElementById('rem-banner-desc');
+            const iconEl = document.getElementById('rem-banner-icon');
+            if (!banner) return;
+
+            try {
+                const rawCase = localStorage.getItem('airaj_active_case');
+                if (!rawCase) return;
+                const caseData = JSON.parse(rawCase);
+                const now = Date.now();
+                const dayMs = 24 * 60 * 60 * 1000;
+                const daysElapsed = Math.floor((now - caseData.unlockedAt) / dayMs);
+                const todayKey = new Date().toISOString().slice(0, 10);
+
+                if (!caseData.replySubmitted && daysElapsed >= 7) {
+                    if (caseData.dismissedDate === todayKey) return;
+                    iconEl.textContent = '🔔';
+                    titleEl.textContent = currentLang === 'en'
+                        ? `7-Day Reply Check: ${caseData.bankName}`
+                        : `7 రోజుల రిప్లై రిమైండర్: ${caseData.bankName}`;
+                    descEl.textContent = currentLang === 'en'
+                        ? `It has been ${daysElapsed} days since you unlocked your ${caseData.bankName} letter. Did you get a reply in Gmail? Upload it now for AI follow-up.`
+                        : `మీరు ${caseData.bankName} కు మెయిల్ సిద్ధం చేసి ${daysElapsed} రోజులు అయింది. Gmail కు రిప్లై వచ్చిందా? ఇప్పుడే అప్‌లోడ్ చేసి తదుపరి సమాధానం పొందండి.`;
+                    banner.classList.remove('hidden');
+
+                    if ('Notification' in window && Notification.permission === 'granted' && caseData.notifiedDate !== todayKey) {
+                        new Notification('Ai Raj Digital Helpline', { body: descEl.textContent });
+                        caseData.notifiedDate = todayKey;
+                        localStorage.setItem('airaj_active_case', JSON.stringify(caseData));
+                    }
+                } else if (caseData.replySubmitted) {
+                    const daysSinceReply = Math.floor((now - (caseData.replySubmittedAt || now)) / dayMs);
+                    if (daysSinceReply >= 7 && caseData.dismissedDate !== todayKey) {
+                        iconEl.textContent = '🛡️';
+                        titleEl.textContent = currentLang === 'en'
+                            ? 'Weekly Financial & CIBIL Check-in'
+                            : 'వారపు సిబిల్ & బ్యాంక్ హెల్ప్ అప్‌డేట్';
+                        descEl.textContent = currentLang === 'en'
+                            ? 'Need help with another bank NOC, CIBIL score check, or new loan eligibility? Tap below anytime!'
+                            : 'వేరే బ్యాంక్ NOC, ఉచిత సిబిల్ స్కోర్ చెక్ లేదా కొత్త లోన్ అర్హత గురించి ఏదైనా సహాయం కావాలా? ఇక్కడ తనిఖీ చేయండి.';
+                        banner.classList.remove('hidden');
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function dismissReminderBanner() {
+            document.getElementById('smart-reminder-banner').classList.add('hidden');
+            try {
+                const rawCase = localStorage.getItem('airaj_active_case');
+                if (rawCase) {
+                    const caseData = JSON.parse(rawCase);
+                    caseData.dismissedDate = new Date().toISOString().slice(0, 10);
+                    localStorage.setItem('airaj_active_case', JSON.stringify(caseData));
+                }
+            } catch (e) {}
+        }
+
+        function markReplySubmitted() {
+            document.getElementById('smart-reminder-banner').classList.add('hidden');
+            try {
+                const rawCase = localStorage.getItem('airaj_active_case');
+                if (rawCase) {
+                    const caseData = JSON.parse(rawCase);
+                    caseData.replySubmitted = true;
+                    caseData.replySubmittedAt = Date.now();
+                    localStorage.setItem('airaj_active_case', JSON.stringify(caseData));
+                }
+            } catch (e) {}
+            showToast(currentLang === 'en'
+                ? 'Daily reply reminders stopped! Weekly check-in active.'
+                : 'రోజువారీ రిప్లై రిమైండర్లు ఆపివేయబడ్డాయి!');
+        }
+
+        function registerCaseOnWhatsApp() {
+            const item = bankQueue[selectedBankIndex];
+            const bankName = item ? item.bankName : 'Bank / Authority';
+            const todayStr = new Date().toLocaleDateString('en-IN');
+            const phone = config.waNumber || '919700924018';
+            const msg = `🛡️ *Ai Raj Digital Helpline - 7-Day Case Reminder*\n🏦 *Bank / Office:* ${bankName}\n📅 *Date:* ${todayStr}\n🔔 *Request:* Please remind me after 7 days to check my Gmail reply and submit follow-up.`;
+            openExternalSafe(null, `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+        }
+
+        function addSevenDayCalendarAlert() {
+            const item = bankQueue[selectedBankIndex];
+            const bankName = item ? item.bankName : 'Bank';
+            const start = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+            const ymd = start.toISOString().slice(0, 10).replace(/-/g, '');
+            const title = `Check ${bankName} Reply - Ai Raj Digital Helpline`;
+            const details = `Open https://tamilrajs89.github.io/ai-raj-helpline/ and upload your ${bankName} Gmail reply for AI follow-up.`;
+            const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${ymd}/${ymd}&details=${encodeURIComponent(details)}`;
+            openExternalSafe(null, calUrl);
+        }
+
+        // =========================================================
+        // SHARE WITH FRIENDS & FAMILY (WITH LOGO & EMOJIS)
+        // =========================================================
+        async function shareAppWithLogo() {
+            const appUrl = 'https://tamilrajs89.github.io/ai-raj-helpline/';
+            const shareMsg = (config.shareText && config.shareText.trim() !== '')
+                ? config.shareText.trim()
+                : DEFAULT_CONFIG.shareText;
+            const fullText = `${shareMsg}\n\n👉 Open App: ${appUrl}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Ai Raj Digital Helpline',
+                        text: shareMsg,
+                        url: appUrl
+                    });
+                    return;
+                } catch (e) {}
+            }
+            openExternalSafe(null, `https://wa.me/?text=${encodeURIComponent(fullText)}`);
+        }
+
+        // =========================================================
+        // WHATSAPP ISSUE SELECTOR (CATEGORIZED EMOJI ENQUIRIES)
+        // =========================================================
+        function openWhatsAppIssueModal() {
+            document.getElementById('wa-issue-modal').classList.remove('hidden');
+        }
+
+        function sendCategorizedWhatsApp(category) {
+            closeModal('wa-issue-modal');
+            const phone = config.waNumber || '919700924018';
+            const templates = {
+                cibil: `🛡️ *Ai Raj Digital Helpline - Enquiry*\n📊 *సమస్య (Issue):* CIBIL Score / Loan Clearance & Bank NOC\n🙏 *నమస్కారం! నా సిబిల్ రిపోర్ట్ / లోన్ క్లియరెన్స్ గురించి సహాయం కావాలి.*`,
+                unfreeze: `🛡️ *Ai Raj Digital Helpline - Enquiry*\n🏦 *సమస్య (Issue):* Bank Account Unfreeze / Cyber Hold\n🙏 *నమస్కారం! నా బ్యాంక్ అకౌంట్ ఫ్రీజ్ / హోల్డ్ తొలగించడం గురించి సహాయం కావాలి.*`,
+                petition: `🛡️ *Ai Raj Digital Helpline - Enquiry*\n📄 *సమస్య (Issue):* Police, Collector & Legal A4 Petition\n🙏 *నమస్కారం! నాకు అధికారిక A4 దరఖాస్తు / నోటీసు రిప్లై డ్రాఫ్టింగ్ గురించి సహాయం కావాలి.*`,
+                loans: `🛡️ *Ai Raj Digital Helpline - Enquiry*\n💳 *సమస్య (Issue):* New Loan / Credit Card Enquiry\n🙏 *నమస్కారం! నాకు కొత్త లోన్ / క్రెడిట్ కార్డ్ అర్హత గురించి వివరాలు కావాలి.*`
+            };
+            const text = templates[category] || templates.cibil;
+            openExternalSafe(null, `https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
+        }
 
         function dismissSplash() {
             const splash = document.getElementById('splash-screen');
@@ -1245,6 +1645,7 @@
             } catch (e) {}
             applyLanguageToUI();
             if (bankQueue.length > 0) renderSelectedBankDraft();
+            evaluateSmartReminders();
             showToast(currentLang === 'en' ? 'Switched to English' : 'తెలుగు భాషలోకి మార్చబడింది');
         }
 
@@ -1262,7 +1663,8 @@
                 if (dict[key]) el.textContent = dict[key];
             });
 
-            // Re-apply custom admin poster titles/descriptions if edited by admin
+            setRequestMode(requestMode, true);
+
             config.posters.forEach((p, idx) => {
                 const num = idx + 1;
                 const tEl = document.getElementById(`poster-title-${num}`);
@@ -1282,16 +1684,6 @@
 
             const letterSel = document.getElementById('unified-lang-select');
             if (letterSel) letterSel.value = currentLang;
-        }
-
-        function openSmartWhatsApp(event) {
-            if (event) event.preventDefault();
-            const phone = config.waNumber || '919700924018';
-            const msg = currentLang === 'te'
-                ? 'నమస్కారం Ai Raj Digital Helpline! నాకు సిబిల్ స్కోర్ / లోన్ / బ్యాంక్ అకౌంట్ అన్‌ఫ్రీజ్ / లెటర్ డ్రాఫ్టింగ్ సేవల గురించి సహాయం కావాలి.'
-                : 'Hello Ai Raj Digital Helpline! I need help regarding CIBIL Score / Loan / Bank Account Unfreeze / Legal Letter Drafting.';
-            const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-            openExternalSafe(null, url);
         }
 
         // Base64 Encoding / Decoding for Gemini API Key Protection
@@ -1327,7 +1719,7 @@
                 if (savedLang === 'en' || savedLang === 'te') {
                     currentLang = savedLang;
                 }
-                const saved = localStorage.getItem('airaj_helpline_v8');
+                const saved = localStorage.getItem('airaj_helpline_v9');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     config = { ...DEFAULT_CONFIG, ...parsed };
@@ -1335,16 +1727,39 @@
                         config.posters = JSON.parse(JSON.stringify(DEFAULT_CONFIG.posters));
                     }
                 }
-            } catch (e) {
-                console.warn('LocalStorage unavailable');
-            }
+            } catch (e) {}
 
             applyConfigToUI();
             applyLanguageToUI();
+            initPwaSupport();
             startAutoSlider();
+            evaluateSmartReminders();
         });
 
         function applyConfigToUI() {
+            // Apply Custom Brand Logo if set
+            const logoUrl = (config.logoUrl || '').trim();
+            const splashImg = document.getElementById('splash-custom-logo');
+            const splashSvg = document.getElementById('splash-default-svg');
+            const hdrImg = document.getElementById('header-custom-logo');
+            const hdrIcon = document.getElementById('header-default-icon');
+            const ogMeta = document.getElementById('og-image-meta');
+
+            if (logoUrl !== '') {
+                splashImg.src = logoUrl;
+                splashImg.classList.remove('hidden');
+                splashSvg.classList.add('hidden');
+                hdrImg.src = logoUrl;
+                hdrImg.classList.remove('hidden');
+                hdrIcon.classList.add('hidden');
+                if (ogMeta) ogMeta.setAttribute('content', logoUrl);
+            } else {
+                splashImg.classList.add('hidden');
+                splashSvg.classList.remove('hidden');
+                hdrImg.classList.add('hidden');
+                hdrIcon.classList.remove('hidden');
+            }
+
             config.posters.forEach((p, idx) => {
                 const num = idx + 1;
                 const imgEl = document.getElementById(`poster-img-${num}`);
@@ -1362,7 +1777,7 @@
             document.getElementById('home-left-cibil').href = config.gromoScoreUrl || DEFAULT_CONFIG.gromoScoreUrl;
             document.getElementById('home-right-loans').href = config.gromoLoansUrl || DEFAULT_CONFIG.gromoLoansUrl;
 
-            const feeText = `₹${config.fee || '99'}`;
+            const feeText = `₹${config.fee || '49'}`;
             document.querySelectorAll('.fee-label').forEach(el => el.textContent = feeText);
 
             const qrBox = document.getElementById('pg-qr-box');
@@ -1382,7 +1797,7 @@
             } else if (config.qrImg && config.qrImg.trim() !== '') {
                 pgLinkBox.classList.add('hidden');
             } else {
-                pgBtn.href = `https://wa.me/${config.waNumber || '919700924018'}?text=${encodeURIComponent('Hello Ai Raj Digital Helpline! I want to pay ₹' + (config.fee || '99') + ' service fee.')}`;
+                pgBtn.href = `https://wa.me/${config.waNumber || '919700924018'}?text=${encodeURIComponent('Hello Ai Raj Digital Helpline! I want to pay ₹' + (config.fee || '49') + ' service fee.')}`;
                 pgLinkBox.classList.remove('hidden');
             }
         }
@@ -1426,7 +1841,7 @@
             if (p && p.link && p.link.trim() !== '') {
                 openExternalSafe(null, p.link.trim());
             } else {
-                openUnifiedTool();
+                openUnifiedTool('new');
             }
         }
 
@@ -1451,7 +1866,7 @@
         }
 
         // =========================================================
-        // NAVIGATION
+        // NAVIGATION & REQUEST MODE ('new' vs 'reply')
         // =========================================================
         function showHomeView() {
             stopVoiceSpeech();
@@ -1459,15 +1874,40 @@
             document.getElementById('home-view').classList.remove('hidden');
             document.getElementById('header-home-btn').classList.add('hidden');
             document.getElementById('header-home-btn').classList.remove('flex');
+            evaluateSmartReminders();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function openUnifiedTool() {
+        function openUnifiedTool(mode = 'new') {
+            setRequestMode(mode);
             document.getElementById('home-view').classList.add('hidden');
             document.getElementById('unified-tool-view').classList.remove('hidden');
             document.getElementById('header-home-btn').classList.remove('hidden');
             document.getElementById('header-home-btn').classList.add('flex');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setRequestMode(mode, skipToast = false) {
+            requestMode = mode === 'reply' ? 'reply' : 'new';
+            const dict = I18N[currentLang] || I18N.en;
+            const btnNew = document.getElementById('mode-btn-new');
+            const btnReply = document.getElementById('mode-btn-reply');
+            const heading = document.getElementById('step1-dynamic-heading');
+
+            if (requestMode === 'new') {
+                btnNew.className = 'bg-indigo-800 text-white shadow font-black text-xs py-2.5 px-2.5 rounded-xl transition';
+                btnReply.className = 'text-slate-700 font-extrabold text-xs py-2.5 px-2.5 rounded-xl transition';
+                if (heading) heading.textContent = dict.step1Heading;
+            } else {
+                btnReply.className = 'bg-emerald-700 text-white shadow font-black text-xs py-2.5 px-2.5 rounded-xl transition';
+                btnNew.className = 'text-slate-700 font-extrabold text-xs py-2.5 px-2.5 rounded-xl transition';
+                if (heading) heading.textContent = dict.step1ReplyHeading;
+                if (!skipToast) {
+                    showToast(currentLang === 'en'
+                        ? 'Reply Mode: Upload bank reply screenshot/PDF to draft follow-up!'
+                        : 'రిప్లై మోడ్: బ్యాంక్ పంపిన రిప్లై ఫోటో/PDF అప్‌లోడ్ చేసి తదుపరి సమాధానం పొందండి!');
+                }
+            }
         }
 
         function switchPreviewTab(tab) {
@@ -1484,7 +1924,7 @@
         }
 
         // =========================================================
-        // FILE UPLOAD & VOICE INPUT (WEB SPEECH API + RECORDING)
+        // FILE UPLOAD & VOICE INPUT
         // =========================================================
         function fileToBase64(file) {
             return new Promise((resolve, reject) => {
@@ -1562,7 +2002,6 @@
                 return;
             }
 
-            // Start Web Speech API (Live Transcription in te-IN / en-IN)
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (SpeechRec) {
                 try {
@@ -1584,12 +2023,9 @@
                         }
                     };
                     speechRecognition.start();
-                } catch (e) {
-                    console.warn('SpeechRecognition start skipped:', e);
-                }
+                } catch (e) {}
             }
 
-            // Also Start MediaRecorder so Gemini receives raw audio directly
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 audioChunks = [];
@@ -1727,6 +2163,10 @@
             const missingBanner = document.getElementById('missing-key-alert');
             let aiData = null;
 
+            const modeInstruction = requestMode === 'reply'
+                ? `MODE: BANK REPLY / FOLLOW-UP ESCALATION. The user already contacted the bank earlier and received a reply or no response. Read the uploaded bank reply/screenshot carefully, explain what the bank said, and draft a strong Follow-up / Reminder / RBI Banking Ombudsman escalation email and A4 reply letter.`
+                : `MODE: NEW REPRESENTATION / FIRST COMPLAINT. Draft a formal first-time official complaint/request email and A4 petition letter to the concerned bank Nodal Officer or government authority.`;
+
             if (apiKey && apiKey.startsWith('AIza')) {
                 missingBanner.classList.add('hidden');
                 try {
@@ -1737,24 +2177,25 @@
 
                     parts.push({
                         text: `You are an expert Indian Financial, CIBIL Clearance, Bank Account Unfreeze (Cyber Cell/Lien), Police Complaint, and Government Petition Advisor for "Ai Raj Digital Helpline".
+                        ${modeInstruction}
                         Analyze the uploaded document/PDF/image and/or audio recording, plus:
                         - User Issue Notes: "${textNote}"
                         - User Follow-up Details: "${followUpNote}"
                         - Today's Date: ${todayStr}
 
                         CRITICAL INSTRUCTIONS:
-                        1. Detect EVERY separate bank, NBFC, loan app, credit bureau, police station, or government office involved in the uploaded CIBIL report/document or user query.
-                        2. If a CIBIL report has 2, 3, or 4 banks with issues (e.g., closed loans still showing Open, wrong overdue, mixed accounts, unauthorized enquiries), create a SEPARATE entry in the "banks" array for EACH bank/bureau so the user can send a dedicated email and A4 letter to each one!
+                        1. Detect EVERY separate bank, NBFC, loan app, credit bureau, police station, or government office involved.
+                        2. Create a SEPARATE entry in the "banks" array for EACH bank/bureau so the user can send a dedicated email and A4 letter to each one.
                         3. Extract the user's real Name, PAN, Mobile, Email, Address, and Account/Loan numbers from the PDF/image or notes if present; otherwise use clean placeholders like [Applicant Full Name].
                         4. Write "explanation" and "followUpQuestions" in ${currentLang === 'en' ? 'clear, simple Indian English' : 'clear, empathetic spoken Telugu (తెలుగు)'}.
                         5. For each bank item:
-                           - "recipientEmail": Use the real Indian bank Nodal Officer / Grievance email (e.g., nodalofficer@idfcfirstbank.com, nodal.officer@axisbank.com, grievance@icicibank.com, etc.) or relevant authority email.
+                           - "recipientEmail": Use the real Indian bank Nodal Officer / Grievance email or relevant authority email.
                            - "emailBody": Formal English email to that specific bank/authority.
                            - "a4LetterBody": Complete official A4 letter in ${letterLang === 'te' ? 'Formal Telugu (తెలుగు)' : 'Formal English'} formatted with Date, Place, From, To, Subject, Salutation, Body, Thanking you, Yours faithfully, and Signature line. Do NOT use markdown asterisks (**).
 
                         Respond ONLY in valid JSON with this exact schema:
                         {
-                          "explanation": "Clear summary of all issues/banks found",
+                          "explanation": "Clear summary of all issues/bank reply found",
                           "followUpQuestions": "Clarifying questions or missing details/documents needed",
                           "banks": [
                             {
@@ -1779,39 +2220,45 @@
                     const json = await resp.json();
                     const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text;
                     if (raw) aiData = JSON.parse(raw);
-                } catch (err) {
-                    console.warn('Gemini AI error:', err);
-                }
+                } catch (err) {}
             } else {
                 missingBanner.classList.remove('hidden');
             }
 
-            // Intelligent Fallback (Supports Multiple Banks if mentioned in user text)
+            // Intelligent Fallback (Supports New & Reply Follow-up Modes)
             if (!aiData || !Array.isArray(aiData.banks) || aiData.banks.length === 0) {
                 const combinedNotes = [textNote, followUpNote].filter(Boolean).join('\n');
                 const detectedBanks = detectFallbackBanks(combinedNotes, currentLang);
                 const userBlock = combinedNotes || (letterLang === 'te' ? '[దరఖాస్తుదారుని పూర్తి పేరు, తండ్రి పేరు, చిరునామా & ఫోన్ నంబర్]' : '[Applicant Full Name, Father/Husband Name, Address & Mobile Number]');
+                const isReply = requestMode === 'reply';
 
                 aiData = {
                     explanation: currentLang === 'en'
-                        ? `AI has reviewed your request and prepared ${detectedBanks.length} separate official representation${detectedBanks.length > 1 ? 's' : ''} (${detectedBanks.map(b => b.name).join(', ')}). Each bank/authority requires its own dedicated email and A4 letter for fast clearance.`
-                        : `మీ వివరాలను AI పరిశీలించి మొత్తం ${detectedBanks.length} వేర్వేరు అధికారిక లెటర్లను (${detectedBanks.map(b => b.name).join(', ')}) సిద్ధం చేసింది. త్వరిత పరిష్కారం కోసం ప్రతి బ్యాంకుకు విడివిడిగా మెయిల్ & A4 లెటర్ పంపాలి.`,
+                        ? (isReply
+                            ? `AI has prepared a strong Follow-up / Escalation reply for ${detectedBanks.map(b => b.name).join(', ')} referencing your previous complaint and citing RBI guidelines.`
+                            : `AI has reviewed your request and prepared ${detectedBanks.length} separate official representation${detectedBanks.length > 1 ? 's' : ''} (${detectedBanks.map(b => b.name).join(', ')}).`)
+                        : (isReply
+                            ? `మీరు ఇంతకుముందు పంపిన ఫిర్యాదుకు కొనసాగింపుగా ${detectedBanks.map(b => b.name).join(', ')} కు గట్టి ఫాలో-అప్ / RBI Ombudsman హెచ్చరిక రిప్లై లెటర్ సిద్ధం చేయబడింది.`
+                            : `మీ వివరాలను AI పరిశీలించి మొత్తం ${detectedBanks.length} వేర్వేరు అధికారిక లెటర్లను (${detectedBanks.map(b => b.name).join(', ')}) సిద్ధం చేసింది.`),
                     followUpQuestions: currentLang === 'en'
-                        ? `To make your letters 100% complete, please verify or add:\n1. Full Name & Father / Husband Name\n2. Complete Address & Registered Mobile Number\n3. Exact Loan / Account / Reference Number (attach NOC or receipt photo if available).`
-                        : `మీ లెటర్స్ 100% పూర్తిగా ఉండటానికి క్రింది వివరాలు జతచేయండి:\n1. పూర్తి పేరు & తండ్రి / భర్త పేరు\n2. పూర్తి చిరునామా & రిజిస్టర్డ్ మొబైల్ నంబర్\n3. లోన్ / అకౌంట్ / రిఫరెన్స్ నంబర్ (NOC లేదా రసీదు ఫోటో ఉంటే జతచేయండి).`,
+                        ? `To make your letters 100% complete, please verify or add:\n1. Full Name & Father / Husband Name\n2. Complete Address & Registered Mobile Number\n3. Exact Loan / Account / Ticket Reference Number.`
+                        : `మీ లెటర్స్ 100% పూర్తిగా ఉండటానికి క్రింది వివరాలు జతచేయండి:\n1. పూర్తి పేరు & తండ్రి / భర్త పేరు\n2. పూర్తి చిరునామా & రిజిస్టర్డ్ మొబైల్ నంబర్\n3. లోన్ / అకౌంట్ / రిఫరెన్స్ నంబర్.`,
                     banks: detectedBanks.map(b => ({
                         bankName: b.name,
                         recipientEmail: b.email,
-                        subject: `Formal Request for Record Rectification & Clearance – ${b.name} (Dated ${todayStr})`,
-                        emailBody: `Dear Nodal Officer / Grievance Redressal Team,\n\nI am writing to formally request urgent rectification and official update of my records maintained with ${b.name}.\n\nApplicant & Account Details:\n${userBlock}\n\nRequest Summary:\nDespite fulfilling my obligations / submitting valid documentation, my account status with ${b.name} has not been accurately updated, causing severe financial hardship.\n\nKindly verify the attached supporting documents, update the status immediately, and issue an official confirmation / NOC at the earliest.\n\nThanking you,\n\nYours sincerely,\nApplicant`,
+                        subject: isReply
+                            ? `URGENT FOLLOW-UP & ESCALATION: Unresolved Grievance – ${b.name} (Dated ${todayStr})`
+                            : `Formal Request for Record Rectification & Clearance – ${b.name} (Dated ${todayStr})`,
+                        emailBody: isReply
+                            ? `Dear Principal Nodal Officer / Grievance Redressal Head,\n\nSub: Urgent Follow-Up & Final Reminder Regarding Previous Representation to ${b.name}.\n\nApplicant & Reference Details:\n${userBlock}\n\nDespite my earlier communication and submission of valid proof, the issue remains unresolved / the reply received is unsatisfactory.\n\nPlease treat this as a final escalation. If my records are not rectified within 7 working days, I will be constrained to file a formal complaint with the RBI Integrated Ombudsman Scheme.\n\nThanking you,\n\nYours sincerely,\nApplicant`
+                            : `Dear Nodal Officer / Grievance Redressal Team,\n\nI am writing to formally request urgent rectification and official update of my records maintained with ${b.name}.\n\nApplicant & Account Details:\n${userBlock}\n\nKindly verify the attached supporting documents, update the status immediately, and issue an official confirmation / NOC at the earliest.\n\nThanking you,\n\nYours sincerely,\nApplicant`,
                         a4LetterBody: letterLang === 'te'
-                            ? `తేదీ: ${todayStr}\nస్థలం: వరంగల్\n\nఇక్కడి నుండి:\n${userBlock}\n\nఇక్కడికి:\nగౌరవనీయులైన నోడల్ ఆఫీసర్ / బ్రాంచ్ మేనేజర్ గారికి,\n${b.name}.\n\nవిషయం: ఖాతా వివరాల సవరణ మరియు క్లియరెన్స్ సర్టిఫికెట్ (NOC) జారీ చేయవలసినదిగా వినతి.\n\nగౌరవనీయులైన సార్ / మేడమ్ గారికి నమస్కారములు,\n\nపై విషయాన్ని పురస్కరించుకుని తమరికి విన్నవించుకొనునది ఏమనగా, ${b.name} లోని నా ఖాతా వివరాలు సరిగ్గా అప్‌డేట్ కాకపోవడం వల్ల నాకు ఆర్థికంగా మరియు సిబిల్ స్కోర్ పరంగా తీవ్ర ఇబ్బంది కలుగుతోంది.\n\nవివరాలు:\n${userBlock}\n\nకావున దయచేసి నా దరఖాస్తును మరియు జతపరిచిన పత్రాలను పరిశీలించి, రికార్డులను తక్షణమే సరిదిద్ది నాకు క్లియరెన్స్ ఇవ్వవలసిందిగా వినయపూర్వకంగా ప్రార్థిస్తున్నాను.\n\nధన్యవాదములు.\n\nఇట్లు,\nతమ విధేయుడు/విధేయురాలు,\n\nసంతకం: ________________________`
-                            : `Date: ${todayStr}\n\nFrom:\n${userBlock}\n\nTo:\nThe Nodal Officer / Branch Manager,\n${b.name}.\n\nSubject: Formal Request for Account Record Rectification & Clearance.\n\nRespected Sir/Madam,\n\nWith due respect, I bring to your kind notice that my account records with ${b.name} require urgent rectification and official status update.\n\nApplicant Details:\n${userBlock}\n\nKindly review the attached supporting documents, update the official records at the earliest, and provide written confirmation.\n\nThanking you.\n\nYours faithfully,\n\nSignature: ________________________`
+                            ? `తేదీ: ${todayStr}\nస్థలం: వరంగల్\n\nఇక్కడి నుండి:\n${userBlock}\n\nఇక్కడికి:\nగౌరవనీయులైన ప్రిన్సిపల్ నోడల్ ఆఫీసర్ గారికి,\n${b.name}.\n\nవిషయం: ${isReply ? 'గత ఫిర్యాదుపై తుది రిమైండర్ మరియు రికార్డుల తక్షణ సవరణ గురించి.' : 'ఖాతా వివరాల సవరణ మరియు క్లియరెన్స్ సర్టిఫికెట్ (NOC) జారీ చేయవలసినదిగా వినతి.'}\n\nగౌరవనీయులైన సార్ / మేడమ్ గారికి నమస్కారములు,\n\n${isReply ? 'నేను ఇంతకుముందు సమర్పించిన దరఖాస్తుపై ఇప్పటివరకు సరైన పరిష్కారం లభించలేదు. 7 పని దినాలలోపు నా రికార్డులను సరిదిద్దని పక్షంలో RBI అంబుడ్స్‌మన్ (Ombudsman) కు అధికారిక ఫిర్యాదు చేయవలసి వస్తుందని తెలియజేస్తున్నాను.' : `${b.name} లోని నా ఖాతా వివరాలు సరిగ్గా అప్‌డేట్ కాకపోవడం వల్ల నాకు ఆర్థికంగా మరియు సిబిల్ స్కోర్ పరంగా తీవ్ర ఇబ్బంది కలుగుతోంది.`}\n\nవివరాలు:\n${userBlock}\n\nకావున దయచేసి నా దరఖాస్తును పరిశీలించి తక్షణమే పరిష్కరించవలసిందిగా ప్రార్థిస్తున్నాను.\n\nధన్యవాదములు.\n\nఇట్లు,\nతమ విధేయుడు/విధేయురాలు,\n\nసంతకం: ________________________`
+                            : `Date: ${todayStr}\n\nFrom:\n${userBlock}\n\nTo:\nThe Principal Nodal Officer / Branch Manager,\n${b.name}.\n\nSubject: ${isReply ? 'Final Follow-Up & Escalation Notice for Unresolved Grievance.' : 'Formal Request for Account Record Rectification & Clearance.'}\n\nRespected Sir/Madam,\n\n${isReply ? 'With reference to my earlier communication, I regret to state that my grievance remains unresolved. Kindly rectify the official records within 7 working days, failing which I shall escalate this matter to the RBI Integrated Ombudsman.' : 'With due respect, I bring to your kind notice that my account records with your esteemed institution require urgent rectification and official status update.'}\n\nApplicant Details:\n${userBlock}\n\nThanking you.\n\nYours faithfully,\n\nSignature: ________________________`
                     }))
                 };
             }
 
-            // Preserve previous unlock status if bankName matches on refinement
             const prevUnlockedMap = {};
             bankQueue.forEach(item => {
                 if (item.unlocked) prevUnlockedMap[item.bankName.toLowerCase()] = true;
@@ -1831,7 +2278,6 @@
 
             selectedBankIndex = 0;
 
-            // Update Step 2 Guidance Card
             document.getElementById('ai-issue-explanation').textContent = aiData.explanation;
             document.getElementById('ai-followup-questions').textContent = aiData.followUpQuestions;
             fullVoiceScript = `${aiData.explanation}. ${aiData.followUpQuestions}`;
@@ -1839,7 +2285,6 @@
             const card2 = document.getElementById('step2-guidance-card');
             card2.classList.remove('hidden');
 
-            // Render Step 3 Multi-Bank Queue & Previews
             renderBankQueueTabs();
             renderSelectedBankDraft();
 
@@ -1952,6 +2397,7 @@
             const aUnlocked = document.getElementById('a4-unlocked-actions');
             const aBadge = document.getElementById('a4-lock-badge');
             const a4Sheet = document.getElementById('printable-a4-sheet');
+            const remCard = document.getElementById('post-unlock-reminder-card');
 
             if (unlocked) {
                 eLocked.classList.add('hidden');
@@ -1964,6 +2410,7 @@
                 aBadge.className = 'text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full shrink-0';
                 aBadge.textContent = currentLang === 'en' ? '✅ Unlocked' : '✅ అన్‌లాక్ అయింది';
                 a4Sheet.classList.remove('a4-watermark');
+                if (remCard) remCard.classList.remove('hidden');
             } else {
                 eLocked.classList.remove('hidden');
                 eUnlocked.classList.add('hidden');
@@ -1975,6 +2422,7 @@
                 aBadge.className = 'text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full shrink-0';
                 aBadge.textContent = currentLang === 'en' ? '🔒 PDF Locked' : '🔒 PDF లాక్';
                 a4Sheet.classList.add('a4-watermark');
+                if (remCard) remCard.classList.add('hidden');
             }
         }
 
@@ -1986,7 +2434,7 @@
             const nextLockedIdx = bankQueue.findIndex((b, i) => !b.unlocked && i !== selectedBankIndex);
             if (currentItem && currentItem.unlocked && nextLockedIdx !== -1) {
                 const nextBank = bankQueue[nextLockedIdx];
-                const fee = config.fee || '99';
+                const fee = config.fee || '49';
                 textEl.textContent = currentLang === 'en'
                     ? `Next: Unlock & Send Bank ${nextLockedIdx + 1} (${nextBank.bankName}) Mail (₹${fee})`
                     : `తదుపరి: Bank ${nextLockedIdx + 1} (${nextBank.bankName}) మెయిల్ అన్‌లాక్ & Send చేయండి (₹${fee})`;
@@ -2019,7 +2467,7 @@
         }
 
         // =========================================================
-        // ₹99 PER-BANK PAYMENT MODAL & UNLOCK
+        // ₹49 PER-BANK PAYMENT MODAL & UNLOCK
         // =========================================================
         function openPaymentModal() {
             const item = bankQueue[selectedBankIndex];
@@ -2030,9 +2478,27 @@
         }
 
         function confirmPaymentUnlock() {
-            if (bankQueue[selectedBankIndex]) {
-                bankQueue[selectedBankIndex].unlocked = true;
+            const currentBank = bankQueue[selectedBankIndex];
+            if (currentBank) {
+                currentBank.unlocked = true;
             }
+
+            // Save Case State for 7-Day Daily Reminder & Weekly Check-in
+            try {
+                if (requestMode === 'reply') {
+                    markReplySubmitted();
+                } else {
+                    localStorage.setItem('airaj_active_case', JSON.stringify({
+                        bankName: currentBank ? currentBank.bankName : 'Bank',
+                        unlockedAt: Date.now(),
+                        replySubmitted: false
+                    }));
+                }
+                if ('Notification' in window && Notification.permission === 'default') {
+                    Notification.requestPermission().catch(() => {});
+                }
+            } catch (e) {}
+
             renderBankQueueTabs();
             updateLockUI();
             updateNextBankUpsell();
@@ -2063,11 +2529,13 @@
 
         function openAdminModal() {
             document.getElementById('cfg-gemini-key').value = getActiveGeminiKey();
-            document.getElementById('cfg-fee').value = config.fee || '99';
+            document.getElementById('cfg-fee').value = config.fee || '49';
             document.getElementById('cfg-wa').value = config.waNumber || '919700924018';
             document.getElementById('cfg-pin').value = config.adminPin || '9700';
             document.getElementById('cfg-pg-url').value = config.pgUrl || '';
             document.getElementById('cfg-qr-img').value = config.qrImg || '';
+            document.getElementById('cfg-logo-url').value = config.logoUrl || '';
+            document.getElementById('cfg-share-text').value = config.shareText || DEFAULT_CONFIG.shareText;
             document.getElementById('cfg-gromo-cibil').value = config.gromoScoreUrl || '';
             document.getElementById('cfg-gromo-loans').value = config.gromoLoansUrl || '';
 
@@ -2134,14 +2602,25 @@
             });
         }
 
+        function uploadBrandLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 512, (dataUrl) => {
+                document.getElementById('cfg-logo-url').value = dataUrl;
+                showToast('Brand Logo uploaded!');
+            });
+        }
+
         function gatherAdminInputs() {
             const rawKey = document.getElementById('cfg-gemini-key').value.trim();
             config.encodedApiKey = encodeKey(rawKey);
-            config.fee = document.getElementById('cfg-fee').value.trim() || '99';
+            config.fee = document.getElementById('cfg-fee').value.trim() || '49';
             config.waNumber = document.getElementById('cfg-wa').value.trim() || '919700924018';
             config.adminPin = document.getElementById('cfg-pin').value.trim() || '9700';
             config.pgUrl = document.getElementById('cfg-pg-url').value.trim();
             config.qrImg = document.getElementById('cfg-qr-img').value.trim();
+            config.logoUrl = document.getElementById('cfg-logo-url').value.trim();
+            config.shareText = document.getElementById('cfg-share-text').value.trim() || DEFAULT_CONFIG.shareText;
             config.gromoScoreUrl = document.getElementById('cfg-gromo-cibil').value.trim() || DEFAULT_CONFIG.gromoScoreUrl;
             config.gromoLoansUrl = document.getElementById('cfg-gromo-loans').value.trim() || DEFAULT_CONFIG.gromoLoansUrl;
 
@@ -2156,12 +2635,11 @@
         function saveAdminLocally() {
             gatherAdminInputs();
             try {
-                localStorage.setItem('airaj_helpline_v8', JSON.stringify(config));
-            } catch (e) {
-                console.warn('LocalStorage error');
-            }
+                localStorage.setItem('airaj_helpline_v9', JSON.stringify(config));
+            } catch (e) {}
             applyConfigToUI();
             applyLanguageToUI();
+            initPwaSupport();
             closeModal('admin-modal');
             showToast('Settings saved locally on this device!');
         }
@@ -2174,11 +2652,13 @@
             const splash = document.getElementById('splash-screen');
             const adminModal = document.getElementById('admin-modal');
             const exportModal = document.getElementById('export-code-modal');
+            const waModal = document.getElementById('wa-issue-modal');
 
             const hadHide = splash.classList.contains('splash-hide');
             splash.classList.remove('splash-hide');
             adminModal.classList.add('hidden');
             exportModal.classList.add('hidden');
+            waModal.classList.add('hidden');
 
             let htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
             if (hadHide) splash.classList.add('splash-hide');
