@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#0f172a">
     <link rel="icon" type="image/png" href="https://tamilrajs89.github.io/ai-raj-helpline/logo.png">
 
-    <!-- Open Graph / WhatsApp Social Share Preview with Logo -->
+    <!-- Open Graph / WhatsApp Clickable Logo Link Preview Card -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ai Raj Digital Helpline">
     <meta property="og:title" content="🛡️ Ai Raj Digital Helpline — AI Mail & A4 Petition Studio">
@@ -466,7 +466,7 @@
                     </div>
                 </div>
 
-                <!-- SHARE BIG LOGO PHOTO + CAPTION LINK WITH FRIENDS & FAMILY -->
+                <!-- SHARE CLICKABLE LOGO LINK CARD WITH FRIENDS & FAMILY -->
                 <button id="share-friends-btn" type="button" onclick="shareAppWithLogo()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span id="share-friends-label" data-i18n="shareFriendsBtn">📤 Share App with Friends &amp; Family</span>
@@ -1592,131 +1592,31 @@
         }
 
         // =========================================================
-        // DIRECT BIG LOGO IMAGE + CAPTION LINK SHARE (WHATSAPP)
+        // CLICKABLE LOGO LINK PREVIEW CARD SHARE (WHATSAPP)
         // =========================================================
-        async function buildBrandLogoFile() {
-            const logoUrl = (config.logoUrl && config.logoUrl.trim() !== '')
-                ? config.logoUrl.trim()
-                : 'https://tamilrajs89.github.io/ai-raj-helpline/logo.png';
-
-            try {
-                const resp = await fetch(logoUrl, { cache: 'no-cache' });
-                if (resp.ok) {
-                    const blob = await resp.blob();
-                    return new File([blob], 'ai-raj-digital-helpline-logo.png', { type: blob.type || 'image/png' });
-                }
-            } catch (e) {}
-
-            // Fallback: Generate high-res PNG directly on Canvas if network fetch fails
-            return new Promise((resolve) => {
-                try {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 800;
-                    canvas.height = 800;
-                    const ctx = canvas.getContext('2d');
-
-                    const grad = ctx.createLinearGradient(0, 0, 800, 800);
-                    grad.addColorStop(0, '#020617');
-                    grad.addColorStop(0.5, '#1e1b4b');
-                    grad.addColorStop(1, '#020617');
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, 800, 800);
-
-                    // Shield border
-                    ctx.strokeStyle = '#34d399';
-                    ctx.lineWidth = 18;
-                    ctx.beginPath();
-                    ctx.moveTo(400, 140);
-                    ctx.lineTo(540, 200);
-                    ctx.lineTo(540, 330);
-                    ctx.quadraticCurveTo(540, 440, 400, 490);
-                    ctx.quadraticCurveTo(260, 440, 260, 330);
-                    ctx.lineTo(260, 200);
-                    ctx.closePath();
-                    ctx.stroke();
-
-                    // Checkmark
-                    ctx.strokeStyle = '#34d399';
-                    ctx.lineWidth = 24;
-                    ctx.lineCap = 'round';
-                    ctx.lineJoin = 'round';
-                    ctx.beginPath();
-                    ctx.moveTo(340, 325);
-                    ctx.lineTo(385, 370);
-                    ctx.lineTo(470, 275);
-                    ctx.stroke();
-
-                    // Gold dot
-                    ctx.fillStyle = '#fbbf24';
-                    ctx.beginPath();
-                    ctx.arc(495, 220, 20, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Brand Title
-                    ctx.font = '900 54px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillStyle = '#34d399';
-                    ctx.fillText('Ai Raj Digital Helpline', 400, 580);
-
-                    ctx.font = '600 24px sans-serif';
-                    ctx.fillStyle = '#c7d2fe';
-                    ctx.fillText('CIBIL Clearance • Bank Unfreeze • A4 Petitions', 400, 635);
-
-                    canvas.toBlob((blob) => {
-                        if (blob) {
-                            resolve(new File([blob], 'ai-raj-digital-helpline-logo.png', { type: 'image/png' }));
-                        } else {
-                            resolve(null);
-                        }
-                    }, 'image/png');
-                } catch (e) {
-                    resolve(null);
-                }
-            });
-        }
-
         async function shareAppWithLogo() {
-            const btn = document.getElementById('share-friends-btn');
-            const lbl = document.getElementById('share-friends-label');
-            const dict = I18N[currentLang] || I18N.en;
-
             const appUrl = 'https://tamilrajs89.github.io/ai-raj-helpline/';
             const shareMsg = (config.shareText && config.shareText.trim() !== '')
                 ? config.shareText.trim()
                 : DEFAULT_CONFIG.shareText;
-            const fullCaptionText = `${shareMsg}\n\n👉 Open Website / App:\n${appUrl}`;
+            const fullShareText = `${shareMsg}\n\n👉 Open Website / App:\n${appUrl}`;
 
-            if (btn) btn.disabled = true;
-            if (lbl) lbl.textContent = currentLang === 'en' ? '⏳ Preparing Logo Photo...' : '⏳ లోగో ఫోటో సిద్ధమవుతోంది...';
-
-            try {
-                const logoFile = await buildBrandLogoFile();
-                if (logoFile && navigator.canShare && navigator.canShare({ files: [logoFile] })) {
+            // Share text + URL (without file attachment) so WhatsApp generates a clickable Logo Link Card
+            if (navigator.share) {
+                try {
                     await navigator.share({
-                        files: [logoFile],
-                        title: 'Ai Raj Digital Helpline',
-                        text: fullCaptionText
-                    });
-                    return;
-                }
-
-                if (navigator.share) {
-                    await navigator.share({
-                        title: 'Ai Raj Digital Helpline',
-                        text: fullCaptionText,
+                        title: '🛡️ Ai Raj Digital Helpline',
+                        text: shareMsg,
                         url: appUrl
                     });
                     return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
                 }
-            } catch (err) {
-                if (err && err.name === 'AbortError') return;
-            } finally {
-                if (btn) btn.disabled = false;
-                if (lbl) lbl.textContent = dict.shareFriendsBtn;
             }
 
-            // Desktop / Fallback WhatsApp Web Link
-            openExternalSafe(null, `https://wa.me/?text=${encodeURIComponent(fullCaptionText)}`);
+            // Direct WhatsApp fallback with clickable link preview
+            openExternalSafe(null, `https://wa.me/?text=${encodeURIComponent(fullShareText)}`);
         }
 
         // =========================================================
