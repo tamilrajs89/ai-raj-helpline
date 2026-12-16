@@ -1038,9 +1038,9 @@
             <!-- 1. Gemini API Key (Base64 Encoded in Export) -->
             <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-2 text-xs">
                 <label class="block font-black text-indigo-950">1. Gemini API Key (Base64 Encoded in Export)</label>
-                <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-indigo-600">
+                <input type="password" id="cfg-gemini-key" placeholder="AIzaSy... or AQ...." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-indigo-600">
                 <p class="text-[10px] text-indigo-800 leading-snug">
-                    * Required for reading uploaded PDFs, images &amp; voice notes in real time.
+                    * Supports both AIzaSy... and AQ.... keys from Google AI Studio.
                 </p>
             </div>
 
@@ -1601,7 +1601,6 @@
                 : DEFAULT_CONFIG.shareText;
             const fullShareText = `${shareMsg}\n\n👉 Open Website / App:\n${appUrl}`;
 
-            // Share text + URL (without file attachment) so WhatsApp generates a clickable Logo Link Card
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -1615,7 +1614,6 @@
                 }
             }
 
-            // Direct WhatsApp fallback with clickable link preview
             openExternalSafe(null, `https://wa.me/?text=${encodeURIComponent(fullShareText)}`);
         }
 
@@ -1694,11 +1692,16 @@
             if (letterSel) letterSel.value = currentLang;
         }
 
+        // Base64 Encoding / Decoding for Gemini API Key (Supports AIza... and AQ....)
+        function isRawGeminiKey(str) {
+            return typeof str === 'string' && (str.startsWith('AIza') || str.startsWith('AQ.'));
+        }
+
         function encodeKey(raw) {
             if (!raw) return "";
-            if (!raw.startsWith('AIza')) return raw;
+            if (!isRawGeminiKey(raw)) return raw;
             try {
-                return btoa(raw.split('').reverse().join(''));
+                return "ENC:" + btoa(raw.split('').reverse().join(''));
             } catch (e) {
                 return raw;
             }
@@ -1706,9 +1709,10 @@
 
         function decodeKey(encoded) {
             if (!encoded) return "";
-            if (encoded.startsWith('AIza')) return encoded;
+            if (isRawGeminiKey(encoded)) return encoded;
             try {
-                return atob(encoded).split('').reverse().join('');
+                const payload = encoded.startsWith('ENC:') ? encoded.slice(4) : encoded;
+                return atob(payload).split('').reverse().join('');
             } catch (e) {
                 return encoded;
             }
@@ -2173,7 +2177,7 @@
                 ? `MODE: BANK REPLY / FOLLOW-UP ESCALATION. The user already contacted the bank earlier and received a reply or no response. Read the uploaded bank reply/screenshot carefully, explain what the bank said, and draft a strong Follow-up / Reminder / RBI Banking Ombudsman escalation email and A4 reply letter.`
                 : `MODE: NEW REPRESENTATION / FIRST COMPLAINT. Draft a formal first-time official complaint/request email and A4 petition letter to the concerned bank Nodal Officer or government authority.`;
 
-            if (apiKey && apiKey.startsWith('AIza')) {
+            if (apiKey && (isRawGeminiKey(apiKey) || apiKey.length > 25)) {
                 missingBanner.classList.add('hidden');
                 try {
                     const parts = [];
@@ -2215,7 +2219,7 @@
                         }`
                     });
 
-                    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
